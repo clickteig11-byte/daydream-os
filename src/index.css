@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --dd-sky-mist: #DCEBFA;
+  --dd-sky-azure: #4A90D9;
+  --dd-ink: #121821;
+  --dd-surface: #F7FAFC;
+  --dd-accent: #FF5A1F;
+  --dd-accent-hover: #E64810;
+  --dd-accent-soft: rgba(255, 90, 31, 0.11);
+  --dd-accent-shadow: rgba(255, 90, 31, 0.28);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .float-gentle-a,
+  .float-gentle-b {
+    animation: none !important;
+  }
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  background-color: var(--dd-surface);
+  color: var(--dd-ink);
+  overflow-x: clip;
+}
+
+.font-fraunces {
+  font-family: 'Fraunces', Georgia, serif;
+  font-feature-settings: 'liga' 0, 'clig' 0;
+}
+
+.frosted-pill {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow:
+    0 12px 34px rgba(18, 24, 33, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.daydream-canvas-dots {
+  background-color: #FAFBFD;
+  background-image: radial-gradient(rgba(18, 24, 33, 0.09) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+@keyframes gentleFloatA {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes gentleFloatB {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+.float-gentle-a {
+  animation: gentleFloatA 6.5s ease-in-out infinite;
+}
+
+.float-gentle-b {
+  animation: gentleFloatB 7.8s ease-in-out infinite;
+}
+
+dialog::backdrop {
+  background: rgba(18, 24, 33, 0.36);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}

@@ -1,0 +1,44 @@
+{
+  "id": "05-daydream-saas",
+  "brand": "DAYDREAM \u2014 Visual OS for Creative Minds",
+  "headline": "THINK OUT OF THIS WORLD.",
+  "palette": {
+    "sky_azure": "#4A90D9",
+    "sky_mist": "#DCEBFA",
+    "tangerine_cta": "#FF5A1F",
+    "editorial_ink": "#121821"
+  },
+  "fonts": {
+    "display": "Fraunces",
+    "body": "Plus Jakarta Sans"
+  },
+  "prompt_file": "05-daydream-saas/ANTIGRAVITY_PROMPT.md",
+  "reference_image": "05-daydream-saas/public/assets/hero-keyframe-ref.jpg",
+  "assets": [
+    {
+      "filename": "hero-keyframe-ref.jpg",
+      "type": "included_reference",
+      "desc": "Approved 16:9 surreal daylight SaaS hero mockup showing the sunlit sky, sculptural clouds, high-contrast Fraunces editorial serif headline THINK OUT OF THIS WORLD., floating command bar, travertine staircase & archway, floating polaroid pins, chrome paper airplane, and glass sphere."
+    },
+    {
+      "filename": "bg-surreal-sky-arch.jpg",
+      "type": "generate_in_antigravity",
+      "prompt": "Luminous sunlit azure-blue sky with soft diagonal sunbeams from the upper left, sculptural puffy white cumulus clouds, and a gleaming white travertine architectural staircase ascending into an open floating classical archway in the clouds, surreal daylight photography, zero text, zero UI, no floating objects."
+    },
+    {
+      "filename": "prop-chrome-plane.png",
+      "type": "generate_in_antigravity",
+      "prompt": "Sleek glossy polished chrome folded paper airplane reflecting bright blue sky and white clouds, angled dynamically upward, isolated on a pure transparent background with no clouds and no background."
+    },
+    {
+      "filename": "prop-glass-sphere.png",
+      "type": "generate_in_antigravity",
+      "prompt": "Translucent iridescent blue and warm gold striped crystal glass sphere floating weightlessly with crisp daylight caustics and specular reflections, isolated on a pure transparent background."
+    },
+    {
+      "filename": "prop-moodboard-cluster.png",
+      "type": "generate_in_antigravity",
+      "prompt": "Floating surreal cluster of sunlit architectural polaroid photographs pinned with glossy amber and cobalt pushpins, a flowing cream paper ribbon, and small fabric swatches drifting gently in daylight, isolated on a pure transparent background with no text."
+    }
+  ]
+}

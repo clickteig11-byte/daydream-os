@@ -1,0 +1,82 @@
+import React from 'react';
+
+interface NavbarProps {
+  onOpenGetStarted: () => void;
+}
+
+export const DaydreamLogoMark: React.FC<{ accentHex?: string }> = ({ accentHex = '#FF5A1F' }) => (
+  <svg
+    aria-hidden="true"
+    viewBox="0 0 36 28"
+    className="w-7 h-5 sm:w-8 sm:h-6 shrink-0"
+    fill="none"
+  >
+    <path
+      d="M9.5 23h17.2a6.3 6.3 0 0 0 .9-12.53A8.5 8.5 0 0 0 11.4 8.5a7.2 7.2 0 0 0-1.9 14.5Z"
+      fill="#121821"
+    />
+    <path
+      d="M27.5 2.5 29 6l3.5 1.5L29 9l-1.5 3.5L26 9l-3.5-1.5L26 6l1.5-3.5Z"
+      fill={accentHex}
+      className="transition-colors duration-300"
+    />
+  </svg>
+);
+
+export const Navbar: React.FC<NavbarProps & { accentHex: string }> = ({
+  onOpenGetStarted,
+  accentHex,
+}) => {
+  return (
+    <header className="fixed top-4 sm:top-5 inset-x-0 z-50 px-3 sm:px-6 flex justify-center pointer-events-none">
+      <nav
+        aria-label="Primary navigation"
+        className="pointer-events-auto frosted-pill rounded-full w-full max-w-[780px] pl-3.5 pr-1.5 sm:pl-5 sm:pr-2.5 py-1.5 sm:py-2 flex items-center justify-between gap-2 sm:gap-4"
+      >
+        <a
+          href="#top"
+          className="inline-flex items-center gap-1.5 sm:gap-2 text-[#121821] font-extrabold tracking-[-0.02em] text-[13px] sm:text-[15px] shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#121821] rounded-full px-1"
+        >
+          <DaydreamLogoMark accentHex={accentHex} />
+          <span>DAYDREAM</span>
+        </a>
+
+        <div className="flex items-center gap-2.5 sm:gap-6 text-[11.5px] sm:text-[13px] font-medium text-[#121821]/80">
+          <a
+            href="#product"
+            className="hidden sm:inline-block hover:text-[#121821] transition-colors whitespace-nowrap"
+          >
+            Product
+          </a>
+          <a
+            href="#templates"
+            className="hover:text-[#121821] transition-colors whitespace-nowrap"
+          >
+            Templates
+          </a>
+          <a
+            href="#customers"
+            className="hidden md:inline-block hover:text-[#121821] transition-colors whitespace-nowrap"
+          >
+            Customers
+          </a>
+          <a
+            href="#pricing"
+            className="hover:text-[#121821] transition-colors whitespace-nowrap"
+          >
+            Pricing
+          </a>
+        </div>
+
+        <button
+          type="button"
+          onClick={onOpenGetStarted}
+          className="bg-[#121821] hover:bg-[#1E293B] text-white font-semibold text-[11px] sm:text-[13px] px-3 sm:px-5 py-2 sm:py-2.5 rounded-full transition-colors duration-150 whitespace-nowrap shrink-0 shadow-sm"
+        >
+          <span className="sm:hidden">Get Started</span>
+          <span className="hidden sm:inline">Get Started Free</span>
+        </button>
+      </nav>
+    </header>
+  );
+};

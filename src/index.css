@@ -50,9 +50,7 @@ body {
 }
 
 .daydream-canvas-dots {
-  background-color: #FAFBFD;
-  background-image: radial-gradient(rgba(18, 24, 33, 0.09) 1px, transparent 1px);
-  background-size: 24px 24px;
+  background-color: #EEF4FB;
 }
 
 @keyframes gentleFloatA {

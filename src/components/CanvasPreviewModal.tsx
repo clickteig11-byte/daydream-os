@@ -82,20 +82,20 @@ export const CanvasPreviewModal: React.FC<CanvasPreviewModalProps> = ({
       className="w-[95vw] max-w-[980px] rounded-[28px] bg-white p-0 shadow-[0_32px_90px_rgba(18,24,33,0.28)] border border-[#121821]/10 overflow-hidden"
     >
       {/* Top Canvas Chrome */}
-      <div className="px-5 sm:px-7 py-4 bg-white border-b border-[#121821]/[0.07] flex flex-wrap items-center justify-between gap-3">
+      <div className="px-5 sm:px-7 py-4 bg-white border-b-[1.5px] border-[#121821] flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3 min-w-0">
           <span
-            className="w-3.5 h-3.5 rounded-full shrink-0"
+            className="w-3.5 h-3.5 rounded-sm border border-[#121821] shrink-0"
             style={{ backgroundColor: world.accentHex }}
           />
           <div className="min-w-0">
             <h2
               id="canvas-preview-title"
-              className="font-fraunces font-bold text-[#121821] text-[18px] sm:text-[20px] truncate"
+              className="font-fraunces font-extrabold text-[#121821] text-[18px] sm:text-[20px] truncate"
             >
               {customTitle ? customTitle : world.title}
             </h2>
-            <p className="text-[11.5px] text-[#121821]/60 truncate">
+            <p className="text-[11.5px] font-medium text-[#121821]/65 truncate tabular-nums">
               {world.category} · {world.themeLabel} Theme · {allPins.length} Spatial Pins
             </p>
           </div>
@@ -103,7 +103,7 @@ export const CanvasPreviewModal: React.FC<CanvasPreviewModalProps> = ({
 
         {/* Switch World inside Modal + Close */}
         <div className="flex items-center gap-2">
-          <div className="hidden sm:flex items-center gap-1.5 bg-[#F7FAFC] p-1 rounded-full border border-[#121821]/[0.07]">
+          <div className="hidden sm:flex items-center gap-1 bg-[#EEF4FB] p-1 rounded-lg border-[1.5px] border-[#121821]">
             {CREATIVE_WORLDS.map((w) => {
               const active = w.id === worldId;
               return (
@@ -111,8 +111,8 @@ export const CanvasPreviewModal: React.FC<CanvasPreviewModalProps> = ({
                   key={w.id}
                   type="button"
                   onClick={() => onSelectWorld(w.id)}
-                  className={`px-3 py-1 rounded-full text-[11px] font-bold transition-colors ${
-                    active ? 'text-white' : 'text-[#121821]/65 hover:text-[#121821]'
+                  className={`px-3 py-1 rounded-md text-[11px] font-extrabold uppercase tracking-wider transition-colors ${
+                    active ? 'text-white' : 'text-[#121821]/75 hover:text-[#121821]'
                   }`}
                   style={active ? { backgroundColor: w.accentHex } : undefined}
                 >
@@ -126,7 +126,7 @@ export const CanvasPreviewModal: React.FC<CanvasPreviewModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close canvas preview"
-            className="w-9 h-9 rounded-full bg-[#F7FAFC] hover:bg-[#E2E8F0] text-[#121821] flex items-center justify-center transition-colors"
+            className="w-9 h-9 rounded-lg bg-[#EEF4FB] hover:bg-[#DCEBFA] text-[#121821] border-[1.5px] border-[#121821] flex items-center justify-center transition-colors"
           >
             <X className="w-4 h-4" />
           </button>
@@ -135,24 +135,18 @@ export const CanvasPreviewModal: React.FC<CanvasPreviewModalProps> = ({
 
       {/* Main Interactive Daylight Canvas */}
       <div className="grid grid-cols-1 lg:grid-cols-12">
-        <div
-          className="lg:col-span-8 daydream-canvas-dots p-5 sm:p-7 min-h-[340px] sm:min-h-[410px] relative overflow-hidden"
-          style={{
-            backgroundImage: `radial-gradient(circle at 80% 15%, ${world.accentSoftBg}, transparent 55%), radial-gradient(rgba(18,24,33,0.09) 1px, transparent 1px)`,
-            backgroundSize: '100% 100%, 24px 24px',
-          }}
-        >
+        <div className="lg:col-span-8 bg-[#EEF4FB] p-5 sm:p-7 min-h-[340px] sm:min-h-[410px] relative overflow-hidden">
           {/* Floating Live Cursors */}
           <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
-            <span className="inline-flex items-center gap-1.5 bg-white px-3 py-1 rounded-full text-[11px] font-semibold text-[#121821] shadow-sm border border-[#121821]/5">
+            <span className="inline-flex items-center gap-1.5 bg-white px-3 py-1 rounded-lg text-[11px] font-bold text-[#121821] border-[1.5px] border-[#121821]">
               <Sparkles className="w-3 h-3" style={{ color: world.accentHex }} />
               Interactive Moodboard Preview
             </span>
             <div className="flex items-center gap-2">
-              <span className="bg-white px-2.5 py-1 rounded-full text-[11px] font-semibold text-[#121821] shadow-sm">
+              <span className="bg-white px-2.5 py-1 rounded-lg text-[11px] font-bold text-[#121821] border-[1.5px] border-[#121821]">
                 {world.cursors.primary}
               </span>
-              <span className="bg-white px-2.5 py-1 rounded-full text-[11px] font-semibold text-[#121821] shadow-sm">
+              <span className="bg-white px-2.5 py-1 rounded-lg text-[11px] font-bold text-[#121821] border-[1.5px] border-[#121821]">
                 {world.cursors.secondary}
               </span>
             </div>
@@ -167,32 +161,32 @@ export const CanvasPreviewModal: React.FC<CanvasPreviewModalProps> = ({
                   key={pin.id}
                   type="button"
                   onClick={() => setSelectedPinId(pin.id)}
-                  className={`text-left bg-white rounded-2xl p-4 shadow-[0_12px_28px_rgba(18,24,33,0.08)] transition-all duration-200 hover:-translate-y-0.5 ${
+                  className={`text-left bg-white rounded-xl p-4 shadow-[0_6px_0_rgba(18,24,33,0.08)] transition-transform duration-200 hover:-translate-y-0.5 ${
                     selected ? 'scale-[1.01]' : 'opacity-95'
                   }`}
                   style={{
                     transform: `rotate(${selected ? 0 : pin.rotateDeg}deg)`,
                     border: selected
                       ? `2px solid ${world.accentHex}`
-                      : '1px solid rgba(18,24,33,0.07)',
+                      : '1.5px solid #121821',
                   }}
                 >
                   <div className="flex items-center justify-between gap-2 mb-2.5">
-                    <span className="inline-flex items-center gap-1.5 text-[10.5px] font-bold uppercase tracking-wider text-[#121821]/55">
+                    <span className="inline-flex items-center gap-1.5 text-[10.5px] font-extrabold uppercase tracking-wider text-[#121821]/65">
                       <span
-                        className="w-2.5 h-2.5 rounded-full"
+                        className="w-2.5 h-2.5 rounded-sm border border-[#121821]"
                         style={{ backgroundColor: pin.swatchHex }}
                       />
                       {pin.tag}
                     </span>
-                    <span className="text-[11px] font-semibold text-[#121821]/45">
+                    <span className="text-[11px] font-bold text-[#121821]/55">
                       {pin.author}
                     </span>
                   </div>
                   <p className="font-fraunces font-bold text-[#121821] text-[16px] leading-snug mb-1">
                     {pin.title}
                   </p>
-                  <p className="text-[12.5px] text-[#121821]/65 leading-relaxed">
+                  <p className="text-[12.5px] text-[#121821]/70 leading-relaxed">
                     {pin.note}
                   </p>
                 </button>
@@ -200,21 +194,21 @@ export const CanvasPreviewModal: React.FC<CanvasPreviewModalProps> = ({
             })}
           </div>
 
-          {/* Add Note Pill inside Live Preview */}
+          {/* Add Note Bar inside Live Preview */}
           <form
             onSubmit={handleAddNote}
-            className="mt-5 bg-white rounded-full p-1.5 pl-4 flex items-center gap-2 shadow-sm border border-[#121821]/10"
+            className="mt-5 bg-white rounded-lg p-1.5 pl-4 flex items-center gap-2 border-[1.5px] border-[#121821]"
           >
             <input
               type="text"
               value={newNoteText}
               onChange={(e) => setNewNoteText(e.target.value)}
               placeholder="Pin a quick note to this canvas..."
-              className="flex-1 min-w-0 bg-transparent text-[13px] text-[#121821] placeholder:text-[#121821]/45 focus:outline-none"
+              className="flex-1 min-w-0 bg-transparent text-[13px] font-medium text-[#121821] placeholder:text-[#121821]/45 focus:outline-none"
             />
             <button
               type="submit"
-              className="inline-flex items-center gap-1 text-white text-[11.5px] font-bold px-3.5 py-2 rounded-full shrink-0"
+              className="inline-flex items-center gap-1 text-white text-[11.5px] font-extrabold uppercase tracking-wider px-3.5 py-2 rounded-md border border-[#121821] shrink-0"
               style={{ backgroundColor: world.accentHex }}
             >
               <Plus className="w-3.5 h-3.5" aria-hidden="true" />
@@ -224,27 +218,27 @@ export const CanvasPreviewModal: React.FC<CanvasPreviewModalProps> = ({
         </div>
 
         {/* Right Inspector Sidebar */}
-        <aside className="lg:col-span-4 bg-white p-5 sm:p-6 border-t lg:border-t-0 lg:border-l border-[#121821]/[0.07] flex flex-col justify-between gap-6">
+        <aside className="lg:col-span-4 bg-white p-5 sm:p-6 border-t-[1.5px] lg:border-t-0 lg:border-l-[1.5px] border-[#121821] flex flex-col justify-between gap-6">
           <div className="space-y-5">
             <div>
-              <p className="text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#121821]/45 mb-2">
+              <p className="text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-[#121821]/55 mb-2">
                 SELECTED PIN DETAILS
               </p>
               {activePin && (
-                <div className="rounded-2xl bg-[#F7FAFC] p-4 border border-[#121821]/[0.06]">
+                <div className="rounded-xl bg-[#EEF4FB] p-4 border-[1.5px] border-[#121821]">
                   <div className="flex items-center gap-2 mb-1.5">
                     <span
-                      className="w-3 h-3 rounded-full"
+                      className="w-3 h-3 rounded-sm border border-[#121821]"
                       style={{ backgroundColor: activePin.swatchHex }}
                     />
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#121821]/55">
+                    <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#121821]/65">
                       {activePin.tag}
                     </span>
                   </div>
                   <h3 className="font-fraunces font-bold text-[#121821] text-[18px] mb-1.5">
                     {activePin.title}
                   </h3>
-                  <p className="text-[13px] text-[#121821]/70 leading-relaxed">
+                  <p className="text-[13px] text-[#121821]/75 leading-relaxed">
                     {activePin.note}
                   </p>
                 </div>
@@ -252,22 +246,22 @@ export const CanvasPreviewModal: React.FC<CanvasPreviewModalProps> = ({
             </div>
 
             <div>
-              <p className="text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#121821]/45 mb-2.5">
+              <p className="text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-[#121821]/55 mb-2.5">
                 EXTRACTED PALETTE TOKENS
               </p>
               <div className="grid grid-cols-2 gap-2">
                 {world.swatches.map((sw) => (
                   <div
                     key={sw.name}
-                    className="flex items-center gap-2 bg-[#F7FAFC] rounded-xl p-2 border border-[#121821]/[0.05]"
+                    className="flex items-center gap-2 bg-[#EEF4FB] rounded-lg p-2 border-[1.5px] border-[#121821]"
                   >
                     <span
-                      className="w-6 h-6 rounded-lg shrink-0 border border-black/10"
+                      className="w-6 h-6 rounded-sm shrink-0 border border-[#121821]"
                       style={{ backgroundColor: sw.hex }}
                     />
                     <div className="min-w-0">
                       <p className="text-[11px] font-bold text-[#121821] truncate">{sw.name}</p>
-                      <p className="text-[10px] font-mono text-[#121821]/50">{sw.hex}</p>
+                      <p className="text-[10px] font-mono text-[#121821]/60">{sw.hex}</p>
                     </div>
                   </div>
                 ))}
@@ -281,10 +275,9 @@ export const CanvasPreviewModal: React.FC<CanvasPreviewModalProps> = ({
               onClose();
               onOpenWorkspaceSignup();
             }}
-            className="w-full py-3.5 px-5 rounded-full text-white font-bold text-[13px] inline-flex items-center justify-center gap-2 transition-transform hover:scale-[1.01]"
+            className="w-full py-3.5 px-5 rounded-lg text-white font-extrabold text-[13px] border-[1.5px] border-[#121821] inline-flex items-center justify-center gap-2 transition-transform hover:scale-[1.01]"
             style={{
               backgroundColor: world.accentHex,
-              boxShadow: `0 10px 24px ${world.accentShadow}`,
             }}
           >
             <span>Open in Full Workspace</span>

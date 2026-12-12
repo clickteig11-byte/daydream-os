@@ -162,12 +162,12 @@ export const HeroStage: React.FC<HeroStageProps> = ({
           />
           {/* Dynamic theme atmospheric tint */}
           <div
-            className="absolute inset-0 transition-all duration-700"
+            className="absolute inset-0 transition-colors duration-700"
             style={{ background: activeWorld.skyAtmosphereTint }}
             aria-hidden="true"
           />
           <div
-            className="absolute inset-0 transition-all duration-700"
+            className="absolute inset-0 transition-colors duration-700"
             style={{ background: activeWorld.horizonGlow }}
             aria-hidden="true"
           />
@@ -218,13 +218,13 @@ export const HeroStage: React.FC<HeroStageProps> = ({
           />
         </div>
 
-        {/* Layer 3D: Subtle Multiplayer Cursor Pills (z-25) */}
+        {/* Layer 3D: Subtle Multiplayer Cursor Stamps (z-25) */}
         <div
           ref={cursorMayaRef}
           aria-hidden="true"
           className="hidden sm:flex pointer-events-none absolute z-[25] right-[24%] lg:right-[27%] bottom-[13%] items-center gap-1.5"
         >
-          <span className="bg-white/95 backdrop-blur-sm text-[#121821] text-[11px] font-semibold px-3 py-1 rounded-full shadow-[0_8px_20px_rgba(18,24,33,0.12)] border border-white">
+          <span className="bg-white text-[#121821] text-[11px] font-bold px-3 py-1 rounded-lg border-[1.5px] border-[#121821] shadow-[0_8px_20px_rgba(18,24,33,0.12)]">
             {activeWorld.cursors.primary}
           </span>
           <svg viewBox="0 0 16 16" className="w-3.5 h-3.5 -mt-4 -ml-0.5 drop-shadow">
@@ -246,15 +246,15 @@ export const HeroStage: React.FC<HeroStageProps> = ({
               className="transition-colors duration-300"
             />
           </svg>
-          <span className="bg-white/95 backdrop-blur-sm text-[#121821] text-[11px] font-semibold px-3 py-1 rounded-full shadow-[0_8px_20px_rgba(18,24,33,0.12)] border border-white">
+          <span className="bg-white text-[#121821] text-[11px] font-bold px-3 py-1 rounded-lg border-[1.5px] border-[#121821] shadow-[0_8px_20px_rgba(18,24,33,0.12)]">
             {activeWorld.cursors.secondary}
           </span>
         </div>
 
         {/* PLANE 2 (z-20): Centered Editorial Hero Block */}
         <div className="relative z-20 w-full max-w-[920px] mx-auto px-4 sm:px-6 pt-[72px] sm:pt-[78px] xl:pt-[92px] flex flex-col items-center text-center">
-          {/* Micro Pill Badge (clean editorial, zero pulsing dots) */}
-          <div className="inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] font-bold tracking-[0.16em] uppercase text-[#121821]/75 mb-2.5 sm:mb-3.5">
+          {/* Crisp Bold Editorial Tracking (no pill box) */}
+          <div className="inline-flex items-center gap-2 text-[10.5px] sm:text-[11.5px] font-extrabold tracking-[0.22em] uppercase text-[#121821] mb-2.5 sm:mb-3.5">
             <span style={{ color: activeWorld.accentHex }} className="transition-colors duration-300">
               ✦
             </span>
@@ -262,23 +262,23 @@ export const HeroStage: React.FC<HeroStageProps> = ({
           </div>
 
           {/* Massive Centered Fraunces Editorial Serif Headline */}
-          <h1 className="font-fraunces font-extrabold text-[#121821] text-[clamp(2.5rem,5.5vw,5.25rem)] leading-[0.94] tracking-[-0.03em] max-w-[820px]">
+          <h1 className="font-fraunces font-black text-[#121821] text-[clamp(2.75rem,5.8vw,5.65rem)] leading-[0.92] tracking-[-0.035em] max-w-[840px]">
             <span className="block">THINK OUT OF</span>
             <span className="block">THIS WORLD.</span>
           </h1>
 
           {/* Concise Centered Subheadline */}
-          <p className="mt-2.5 sm:mt-3.5 text-[13.5px] sm:text-[15px] leading-[1.46] font-medium text-[#121821]/78 max-w-[490px]">
+          <p className="mt-3 sm:mt-4 text-[13.5px] sm:text-[15.5px] leading-[1.46] font-semibold text-[#121821]/85 max-w-[500px]">
             The collaborative visual workspace where scattered inspiration becomes reality. Built for teams who think in pictures.
           </p>
 
           {/* Interactive Floating Command Pill + Live Template Dropdown */}
-          <div ref={commandBoxRef} className="relative z-40 mt-3.5 sm:mt-4.5 w-full max-w-[560px]">
+          <div ref={commandBoxRef} className="relative z-40 mt-4 sm:mt-5 w-full max-w-[560px]">
             <form
               onSubmit={handleSubmit}
-              className="bg-white rounded-full p-1.5 sm:p-2 pl-4 sm:pl-5 flex items-center gap-2 shadow-[0_18px_45px_rgba(18,24,33,0.14)] border border-white/95"
+              className="bg-white rounded-full p-1.5 sm:p-2 pl-4 sm:pl-5 flex items-center gap-2 shadow-[0_18px_45px_rgba(18,24,33,0.16)] border-[1.5px] border-[#121821]"
             >
-              <Search className="w-4 h-4 text-[#121821]/45 shrink-0" aria-hidden="true" />
+              <Search className="w-4 h-4 text-[#121821]/60 shrink-0" aria-hidden="true" />
               <input
                 type="text"
                 value={query}
@@ -289,11 +289,11 @@ export const HeroStage: React.FC<HeroStageProps> = ({
                 }}
                 aria-label="Start a blank canvas or pick a template world"
                 placeholder="Start a blank canvas..."
-                className="flex-1 min-w-0 bg-transparent text-[#121821] placeholder:text-[#121821]/45 text-[13px] sm:text-[14.5px] font-medium focus:outline-none"
+                className="flex-1 min-w-0 bg-transparent text-[#121821] placeholder:text-[#121821]/45 text-[13px] sm:text-[14.5px] font-semibold focus:outline-none"
               />
               <button
                 type="submit"
-                className="text-white font-bold text-[11px] sm:text-[12px] tracking-[0.06em] uppercase px-4 sm:px-5 py-2.5 sm:py-3 rounded-full inline-flex items-center gap-1.5 transition-all duration-300 shrink-0 whitespace-nowrap"
+                className="text-white font-bold text-[11px] sm:text-[12px] tracking-[0.06em] uppercase px-4 sm:px-5 py-2.5 sm:py-3 rounded-full inline-flex items-center gap-1.5 transition-colors duration-200 shrink-0 whitespace-nowrap"
                 style={{
                   backgroundColor: activeWorld.accentHex,
                   boxShadow: `0 6px 18px ${activeWorld.accentShadow}`,
@@ -309,11 +309,11 @@ export const HeroStage: React.FC<HeroStageProps> = ({
               <div
                 role="listbox"
                 aria-label="Creative world template suggestions"
-                className="absolute left-2 right-2 top-full mt-2 bg-white/95 backdrop-blur-md rounded-2xl p-2 shadow-[0_22px_50px_rgba(18,24,33,0.18)] border border-[#121821]/8 text-left"
+                className="absolute left-2 right-2 top-full mt-2 bg-white rounded-xl p-2 shadow-[0_22px_50px_rgba(18,24,33,0.18)] border-[1.5px] border-[#121821] text-left"
               >
-                <div className="px-3 py-1.5 flex items-center justify-between text-[10px] font-bold tracking-[0.12em] uppercase text-[#121821]/45">
+                <div className="px-3 py-1.5 flex items-center justify-between text-[10px] font-bold tracking-[0.12em] uppercase text-[#121821]/55">
                   <span>Starter Creative Worlds (Switches Atmosphere)</span>
-                  <span className="inline-flex items-center gap-1 text-[#121821]/60">
+                  <span className="inline-flex items-center gap-1 text-[#121821]">
                     <Sparkles className="w-3 h-3" />
                     Live Theme
                   </span>
@@ -329,24 +329,24 @@ export const HeroStage: React.FC<HeroStageProps> = ({
                           role="option"
                           aria-selected={isActive}
                           onClick={() => handlePickSuggestion(world)}
-                          className="w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl transition-colors text-left hover:bg-[#F7FAFC]"
-                          style={isActive ? { backgroundColor: world.accentSoftBg } : undefined}
+                          className="w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-lg transition-colors text-left hover:bg-[#EEF4FB]"
+                          style={isActive ? { backgroundColor: '#EEF4FB' } : undefined}
                         >
                           <div className="flex items-center gap-2.5 min-w-0">
                             <span
-                              className="w-3 h-3 rounded-full shrink-0 ring-2 ring-white shadow-sm"
+                              className="w-3 h-3 rounded-sm shrink-0 border border-[#121821]"
                               style={{ backgroundColor: world.accentHex }}
                             />
                             <div className="min-w-0">
-                              <p className="text-[13px] font-semibold text-[#121821] truncate">
+                              <p className="text-[13px] font-bold text-[#121821] truncate">
                                 {world.title}
                               </p>
-                              <p className="text-[11px] text-[#121821]/60 truncate">
+                              <p className="text-[11px] text-[#121821]/65 truncate">
                                 {world.category} · {world.themeLabel}
                               </p>
                             </div>
                           </div>
-                          <span className="text-[11px] font-semibold text-[#121821]/55 whitespace-nowrap">
+                          <span className="text-[11px] font-bold text-[#121821]/70 whitespace-nowrap tabular-nums">
                             {isActive ? 'Active World' : `${world.pinCount} pins →`}
                           </span>
                         </button>
@@ -359,7 +359,7 @@ export const HeroStage: React.FC<HeroStageProps> = ({
                         setDropdownOpen(false);
                         onLaunchStudio(query.trim());
                       }}
-                      className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-[#F7FAFC] text-left"
+                      className="w-full flex items-center justify-between px-3 py-2.5 rounded-lg hover:bg-[#EEF4FB] text-left"
                     >
                       <span className="text-[13px] font-semibold text-[#121821]">
                         Create blank canvas: &ldquo;{query}&rdquo;
@@ -378,11 +378,11 @@ export const HeroStage: React.FC<HeroStageProps> = ({
           </div>
         </div>
 
-        {/* Bottom Scroll Prompt */}
+        {/* Bottom Scroll Stamp */}
         <div className="relative z-30 pb-5 sm:pb-7">
           <a
             href="#product"
-            className="inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] font-semibold tracking-[0.14em] uppercase text-[#121821]/65 hover:text-[#121821] bg-white/70 backdrop-blur-sm px-4 py-1.5 rounded-full shadow-sm transition-colors"
+            className="inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] font-bold tracking-[0.14em] uppercase text-[#121821] bg-white px-4 py-1.5 rounded-lg border-[1.5px] border-[#121821] shadow-[0_6px_16px_rgba(18,24,33,0.1)] hover:bg-[#EEF4FB] transition-colors"
           >
             <span>SCROLL TO EXPLORE THE VISUAL CANVAS</span>
             <ArrowDown className="w-3 h-3" aria-hidden="true" />

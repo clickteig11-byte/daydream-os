@@ -19,29 +19,29 @@ export const TemplateWorldsSection: React.FC<TemplateWorldsSectionProps> = ({
   return (
     <section
       id="templates"
-      className="relative bg-[#F7FAFC] py-16 sm:py-24 px-5 sm:px-8"
+      className="relative bg-[#EEF4FB] py-16 sm:py-24 px-5 sm:px-8 border-t-[1.5px] border-[#121821]"
     >
       <div className="max-w-[1140px] mx-auto">
         {/* Section Heading + Live Theme Indicator */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-          <div className="max-w-[600px]">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 pb-8 border-b-[1.5px] border-[#121821]">
+          <div className="max-w-[620px]">
             <p
-              className="text-[11px] font-bold tracking-[0.16em] uppercase mb-3 transition-colors duration-300"
+              className="text-[11px] font-extrabold tracking-[0.18em] uppercase mb-3 transition-colors duration-300"
               style={{ color: activeWorld.accentHex }}
             >
               STARTER CANVAS WORLDS
             </p>
-            <h2 className="font-fraunces font-extrabold text-[#121821] text-[clamp(2rem,4vw,3.15rem)] leading-[1.02] tracking-[-0.025em]">
+            <h2 className="font-fraunces font-black text-[#121821] text-[clamp(2.1rem,4.2vw,3.3rem)] leading-[1.0] tracking-[-0.03em]">
               Pick a world. Watch the entire workspace shift to match.
             </h2>
           </div>
 
-          <div className="inline-flex items-center gap-2.5 bg-white px-4 py-2.5 rounded-full shadow-sm border border-[#121821]/[0.07] self-start md:self-auto">
+          <div className="inline-flex items-center gap-2.5 bg-white px-4 py-2.5 rounded-lg border-[1.5px] border-[#121821] self-start md:self-auto">
             <span
-              className="w-3 h-3 rounded-full transition-colors duration-300"
+              className="w-3 h-3 rounded-sm border border-[#121821] transition-colors duration-300"
               style={{ backgroundColor: activeWorld.accentHex }}
             />
-            <span className="text-[12px] font-semibold text-[#121821]">
+            <span className="text-[12px] font-bold text-[#121821]">
               Atmosphere: {activeWorld.themeLabel}
             </span>
           </div>
@@ -55,40 +55,31 @@ export const TemplateWorldsSection: React.FC<TemplateWorldsSectionProps> = ({
               <article
                 key={world.id}
                 onClick={() => onSelectWorld(world.id)}
-                className={`group cursor-pointer rounded-[28px] bg-white p-6 sm:p-7 transition-all duration-300 flex flex-col justify-between ${
+                className={`group cursor-pointer rounded-xl bg-white p-6 sm:p-7 transition-[transform,box-shadow,border-color] duration-300 flex flex-col justify-between ${
                   isSelected
-                    ? 'shadow-[0_24px_60px_rgba(18,24,33,0.10)] -translate-y-1'
-                    : 'shadow-[0_10px_30px_rgba(18,24,33,0.04)] hover:-translate-y-0.5 hover:shadow-[0_18px_42px_rgba(18,24,33,0.08)]'
+                    ? '-translate-y-1 shadow-[0_14px_0_rgba(18,24,33,0.12)]'
+                    : 'shadow-[0_6px_0_rgba(18,24,33,0.06)] hover:-translate-y-0.5'
                 }`}
                 style={{
                   border: isSelected
                     ? `2px solid ${world.accentHex}`
-                    : '1px solid rgba(18, 24, 33, 0.07)',
+                    : '1.5px solid #121821',
                 }}
               >
                 <div>
-                  {/* Editorial Mini Spatial Collage */}
-                  <div
-                    className="relative h-[210px] rounded-2xl overflow-hidden mb-6 daydream-canvas-dots p-4 flex flex-col justify-between border border-[#121821]/[0.05]"
-                    style={{
-                      backgroundImage: `radial-gradient(circle at 85% 18%, ${world.accentSoftBg}, transparent 58%), radial-gradient(rgba(18,24,33,0.08) 1px, transparent 1px)`,
-                      backgroundSize: '100% 100%, 24px 24px',
-                    }}
-                  >
+                  {/* Editorial Mini Spatial Collage — Solid Luminous Surface */}
+                  <div className="relative h-[210px] rounded-lg overflow-hidden mb-6 bg-[#EEF4FB] p-4 flex flex-col justify-between border-[1.5px] border-[#121821]">
                     <div className="flex items-center justify-between gap-2">
                       <span
-                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-[0.08em]"
-                        style={{
-                          backgroundColor: world.accentSoftBg,
-                          color: world.accentHex,
-                        }}
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[10.5px] font-extrabold uppercase tracking-[0.08em] bg-white border-[1.5px] border-[#121821]"
+                        style={{ color: world.accentHex }}
                       >
                         {world.category}
                       </span>
 
                       {isSelected && (
                         <span
-                          className="inline-flex items-center gap-1 text-[11px] font-bold text-white px-2.5 py-1 rounded-full shadow-sm"
+                          className="inline-flex items-center gap-1 text-[10.5px] font-extrabold uppercase tracking-wider text-white px-2.5 py-1 rounded-lg border-[1.5px] border-[#121821]"
                           style={{ backgroundColor: world.accentHex }}
                         >
                           <Check className="w-3 h-3" aria-hidden="true" />
@@ -99,28 +90,28 @@ export const TemplateWorldsSection: React.FC<TemplateWorldsSectionProps> = ({
 
                     {/* Floating Pinned Note Previews */}
                     <div className="relative flex items-end justify-between gap-3 mt-3">
-                      <div className="bg-white rounded-xl p-3 shadow-[0_10px_24px_rgba(18,24,33,0.08)] border border-[#121821]/[0.06] flex-1 -rotate-1 group-hover:rotate-0 transition-transform duration-300">
+                      <div className="bg-white rounded-lg p-3 border-[1.5px] border-[#121821] flex-1 -rotate-1 group-hover:rotate-0 transition-transform duration-300">
                         <div className="flex items-center gap-1.5 mb-1.5">
                           <span
-                            className="w-2 h-2 rounded-full"
+                            className="w-2.5 h-2.5 rounded-sm border border-[#121821]"
                             style={{ backgroundColor: world.accentHex }}
                           />
-                          <span className="text-[10px] font-bold text-[#121821]/55 uppercase tracking-wider">
+                          <span className="text-[10px] font-extrabold text-[#121821]/65 uppercase tracking-wider">
                             {world.pins[0]?.tag}
                           </span>
                         </div>
-                        <p className="text-[12px] font-semibold text-[#121821] leading-snug">
+                        <p className="text-[12px] font-bold text-[#121821] leading-snug">
                           {world.pins[0]?.title}
                         </p>
                       </div>
 
-                      <div className="bg-white rounded-xl p-2.5 shadow-[0_10px_24px_rgba(18,24,33,0.08)] border border-[#121821]/[0.06] w-[108px] rotate-2 group-hover:rotate-0 transition-transform duration-300">
+                      <div className="bg-white rounded-lg p-2.5 border-[1.5px] border-[#121821] w-[108px] rotate-2 group-hover:rotate-0 transition-transform duration-300">
                         <div className="grid grid-cols-2 gap-1.5">
                           {world.swatches.map((sw) => (
                             <div
                               key={sw.name}
                               title={sw.name}
-                              className="h-6 rounded-md border border-black/5"
+                              className="h-6 rounded-sm border border-[#121821]/30"
                               style={{ backgroundColor: sw.hex }}
                             />
                           ))}
@@ -131,31 +122,31 @@ export const TemplateWorldsSection: React.FC<TemplateWorldsSectionProps> = ({
 
                   {/* Card Details */}
                   <div className="flex items-center justify-between gap-2 mb-2">
-                    <span className="text-[11px] font-bold tracking-[0.12em] uppercase text-[#121821]/50">
+                    <span className="text-[11px] font-extrabold tracking-[0.12em] uppercase text-[#121821]/60">
                       {world.themeLabel}
                     </span>
-                    <span className="text-[11px] font-semibold text-[#121821]/55">
+                    <span className="text-[11px] font-bold text-[#121821]/70 tabular-nums">
                       {world.pinCount} curated pins
                     </span>
                   </div>
 
-                  <h3 className="font-fraunces font-bold text-[#121821] text-[24px] leading-[1.15] tracking-[-0.02em] mb-2">
+                  <h3 className="font-fraunces font-extrabold text-[#121821] text-[24px] leading-[1.12] tracking-[-0.02em] mb-2">
                     {world.title}
                   </h3>
-                  <p className="text-[14px] leading-[1.58] text-[#121821]/70 mb-6">
+                  <p className="text-[14px] leading-[1.58] text-[#121821]/75 mb-6">
                     {world.description}
                   </p>
                 </div>
 
                 {/* Card Actions */}
-                <div className="flex items-center justify-between gap-3 pt-4 border-t border-[#121821]/[0.07]">
+                <div className="flex items-center justify-between gap-3 pt-4 border-t-[1.5px] border-[#121821]">
                   <button
                     type="button"
                     onClick={(e) => {
                       e.stopPropagation();
                       onSelectWorld(world.id);
                     }}
-                    className="text-[12.5px] font-bold transition-colors"
+                    className="text-[12.5px] font-extrabold uppercase tracking-wider transition-colors"
                     style={{ color: isSelected ? world.accentHex : '#121821' }}
                   >
                     {isSelected ? 'Theme Active' : 'Apply Theme'}
@@ -168,10 +159,9 @@ export const TemplateWorldsSection: React.FC<TemplateWorldsSectionProps> = ({
                       onSelectWorld(world.id);
                       onPreviewWorld(world.id);
                     }}
-                    className="inline-flex items-center gap-1.5 text-[12.5px] font-bold text-white px-4 py-2 rounded-full transition-transform duration-150 hover:scale-[1.02]"
+                    className="inline-flex items-center gap-1.5 text-[12.5px] font-bold text-white px-4 py-2 rounded-lg border-[1.5px] border-[#121821] transition-transform duration-150 hover:scale-[1.02]"
                     style={{
                       backgroundColor: world.accentHex,
-                      boxShadow: `0 6px 16px ${world.accentShadow}`,
                     }}
                   >
                     <span>Preview Canvas</span>

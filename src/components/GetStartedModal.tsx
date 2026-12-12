@@ -66,12 +66,12 @@ export const GetStartedModal: React.FC<GetStartedModalProps> = ({
         if (e.target === dialogRef.current) onClose();
       }}
       aria-labelledby="get-started-title"
-      className="w-[94vw] max-w-[520px] rounded-[28px] bg-white p-0 shadow-[0_32px_90px_rgba(18,24,33,0.28)] border border-[#121821]/10 overflow-hidden"
+      className="w-[94vw] max-w-[520px] rounded-xl bg-white p-0 shadow-[0_32px_90px_rgba(18,24,33,0.28)] border-[1.5px] border-[#121821] overflow-hidden"
     >
-      <div className="px-6 py-5 bg-[#F7FAFC] border-b border-[#121821]/[0.06] flex items-center justify-between gap-3">
+      <div className="px-6 py-5 bg-[#EEF4FB] border-b-[1.5px] border-[#121821] flex items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
           <span
-            className="w-8 h-8 rounded-full flex items-center justify-center text-white"
+            className="w-8 h-8 rounded-lg border-[1.5px] border-[#121821] flex items-center justify-center text-white"
             style={{ backgroundColor: world.accentHex }}
           >
             <Sparkles className="w-4 h-4" aria-hidden="true" />
@@ -79,11 +79,11 @@ export const GetStartedModal: React.FC<GetStartedModalProps> = ({
           <div>
             <h2
               id="get-started-title"
-              className="font-fraunces font-bold text-[#121821] text-[19px]"
+              className="font-fraunces font-extrabold text-[#121821] text-[19px]"
             >
               Launch Your Daydream Space
             </h2>
-            <p className="text-[11.5px] text-[#121821]/60">
+            <p className="text-[11.5px] font-medium text-[#121821]/65 tabular-nums">
               {activeTier.name} Plan · {price === 0 ? 'Free Forever' : `$${price}/mo (${billingCycle})`}
             </p>
           </div>
@@ -93,7 +93,7 @@ export const GetStartedModal: React.FC<GetStartedModalProps> = ({
           type="button"
           onClick={onClose}
           aria-label="Close starter workspace modal"
-          className="w-9 h-9 rounded-full bg-white hover:bg-[#E2E8F0] text-[#121821] flex items-center justify-center transition-colors border border-[#121821]/[0.07]"
+          className="w-9 h-9 rounded-lg bg-white hover:bg-[#DCEBFA] text-[#121821] flex items-center justify-center transition-colors border-[1.5px] border-[#121821]"
         >
           <X className="w-4 h-4" />
         </button>
@@ -104,7 +104,7 @@ export const GetStartedModal: React.FC<GetStartedModalProps> = ({
           <div>
             <label
               htmlFor="dd-workspace-name"
-              className="block text-[11.5px] font-bold uppercase tracking-wider text-[#121821]/60 mb-1.5"
+              className="block text-[11.5px] font-extrabold uppercase tracking-wider text-[#121821]/65 mb-1.5"
             >
               Studio or Workspace Name
             </label>
@@ -114,14 +114,14 @@ export const GetStartedModal: React.FC<GetStartedModalProps> = ({
               required
               value={workspaceName}
               onChange={(e) => setWorkspaceName(e.target.value)}
-              className="w-full rounded-2xl bg-[#F7FAFC] border border-[#121821]/10 px-4 py-3 text-[14px] font-medium text-[#121821] focus:outline-none focus:border-[#121821]"
+              className="w-full rounded-lg bg-[#EEF4FB] border-[1.5px] border-[#121821] px-4 py-3 text-[14px] font-semibold text-[#121821] focus:outline-none"
             />
           </div>
 
           <div>
             <label
               htmlFor="dd-email"
-              className="block text-[11.5px] font-bold uppercase tracking-wider text-[#121821]/60 mb-1.5"
+              className="block text-[11.5px] font-extrabold uppercase tracking-wider text-[#121821]/65 mb-1.5"
             >
               Work Email
             </label>
@@ -132,12 +132,12 @@ export const GetStartedModal: React.FC<GetStartedModalProps> = ({
               placeholder="maya@studiosolis.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full rounded-2xl bg-[#F7FAFC] border border-[#121821]/10 px-4 py-3 text-[14px] font-medium text-[#121821] placeholder:text-[#121821]/40 focus:outline-none focus:border-[#121821]"
+              className="w-full rounded-lg bg-[#EEF4FB] border-[1.5px] border-[#121821] px-4 py-3 text-[14px] font-semibold text-[#121821] placeholder:text-[#121821]/40 focus:outline-none"
             />
           </div>
 
           <div>
-            <p className="block text-[11.5px] font-bold uppercase tracking-wider text-[#121821]/60 mb-2">
+            <p className="block text-[11.5px] font-extrabold uppercase tracking-wider text-[#121821]/65 mb-2">
               Starter Creative World
             </p>
             <div className="grid grid-cols-3 gap-2">
@@ -148,17 +148,17 @@ export const GetStartedModal: React.FC<GetStartedModalProps> = ({
                     key={w.id}
                     type="button"
                     onClick={() => onSelectWorld(w.id)}
-                    className={`rounded-xl p-2.5 text-left transition-all ${
-                      active ? 'bg-white shadow-sm' : 'bg-[#F7FAFC] hover:bg-[#EDF2F7]'
+                    className={`rounded-lg p-2.5 text-left transition-colors ${
+                      active ? 'bg-white' : 'bg-[#EEF4FB] hover:bg-[#DCEBFA]'
                     }`}
                     style={{
                       border: active
                         ? `2px solid ${w.accentHex}`
-                        : '1px solid rgba(18,24,33,0.08)',
+                        : '1.5px solid #121821',
                     }}
                   >
                     <span
-                      className="block w-3 h-3 rounded-full mb-1.5"
+                      className="block w-3 h-3 rounded-sm border border-[#121821] mb-1.5"
                       style={{ backgroundColor: w.accentHex }}
                     />
                     <span className="block text-[11px] font-bold text-[#121821] leading-tight">
@@ -171,7 +171,7 @@ export const GetStartedModal: React.FC<GetStartedModalProps> = ({
           </div>
 
           <div>
-            <p className="block text-[11.5px] font-bold uppercase tracking-wider text-[#121821]/60 mb-2">
+            <p className="block text-[11.5px] font-extrabold uppercase tracking-wider text-[#121821]/65 mb-2">
               Selected Plan
             </p>
             <div className="grid grid-cols-3 gap-2">
@@ -183,14 +183,14 @@ export const GetStartedModal: React.FC<GetStartedModalProps> = ({
                     key={t.id}
                     type="button"
                     onClick={() => setPlanId(t.id)}
-                    className={`rounded-xl p-2.5 text-left transition-all ${
+                    className={`rounded-lg p-2.5 text-left border-[1.5px] border-[#121821] transition-colors ${
                       active
                         ? 'bg-[#121821] text-white'
-                        : 'bg-[#F7FAFC] text-[#121821] hover:bg-[#EDF2F7]'
+                        : 'bg-[#EEF4FB] text-[#121821] hover:bg-[#DCEBFA]'
                     }`}
                   >
-                    <span className="block text-[12px] font-bold">{t.name}</span>
-                    <span className="block text-[11px] opacity-75 tabular-nums">
+                    <span className="block text-[12px] font-extrabold">{t.name}</span>
+                    <span className="block text-[11px] opacity-80 tabular-nums">
                       {p === 0 ? 'Free' : `$${p}/mo`}
                     </span>
                   </button>
@@ -201,10 +201,9 @@ export const GetStartedModal: React.FC<GetStartedModalProps> = ({
 
           <button
             type="submit"
-            className="w-full py-3.5 px-6 rounded-full text-white font-bold text-[14px] transition-all duration-200"
+            className="w-full py-3.5 px-6 rounded-lg text-white font-extrabold text-[14px] border-[1.5px] border-[#121821] transition-colors duration-200"
             style={{
               backgroundColor: world.accentHex,
-              boxShadow: `0 12px 26px ${world.accentShadow}`,
             }}
           >
             Create &ldquo;{workspaceName || 'My Studio'}&rdquo; Canvas →
@@ -213,22 +212,22 @@ export const GetStartedModal: React.FC<GetStartedModalProps> = ({
       ) : (
         <div className="p-7 sm:p-8 text-center space-y-4">
           <div
-            className="w-14 h-14 rounded-full mx-auto flex items-center justify-center text-white"
+            className="w-14 h-14 rounded-lg border-[1.5px] border-[#121821] mx-auto flex items-center justify-center text-white"
             style={{ backgroundColor: world.accentHex }}
           >
             <Check className="w-7 h-7" aria-hidden="true" />
           </div>
-          <h3 className="font-fraunces font-extrabold text-[#121821] text-[25px] leading-tight">
+          <h3 className="font-fraunces font-black text-[#121821] text-[25px] leading-tight">
             {workspaceName} is ready in the sky.
           </h3>
-          <p className="text-[14px] text-[#121821]/70 max-w-[380px] mx-auto leading-relaxed">
+          <p className="text-[14px] text-[#121821]/75 max-w-[380px] mx-auto leading-relaxed">
             Your <strong className="text-[#121821]">{world.title}</strong> starter world and magic studio link have been queued for <strong className="text-[#121821]">{email}</strong>.
           </p>
           <div className="pt-2">
             <button
               type="button"
               onClick={onClose}
-              className="bg-[#121821] hover:bg-[#1E293B] text-white font-bold text-[13px] px-7 py-3 rounded-full transition-colors"
+              className="bg-[#121821] hover:bg-[#1E293B] text-white font-extrabold text-[13px] px-7 py-3 rounded-lg border-[1.5px] border-[#121821] transition-colors"
             >
               Return to Daydream
             </button>

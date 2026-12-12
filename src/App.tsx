@@ -86,7 +86,7 @@ export function App() {
       </main>
 
       {/* Sunlit Editorial Footer */}
-      <footer className="bg-white border-t border-[#121821]/[0.07] py-10 px-5 sm:px-8">
+      <footer className="bg-white border-t-[1.5px] border-[#121821] py-10 px-5 sm:px-8">
         <div className="max-w-[1140px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-3">
             <DaydreamLogoMark accentHex={activeWorld.accentHex} />
@@ -95,7 +95,7 @@ export function App() {
                 DAYDREAM
               </span>
               <span className="mx-2 text-[#121821]/25">|</span>
-              <span className="text-[12.5px] text-[#121821]/60">
+              <span className="text-[12.5px] font-medium text-[#121821]/65">
                 The Visual OS for Creative Minds
               </span>
             </div>
@@ -109,12 +109,12 @@ export function App() {
                   key={w.id}
                   type="button"
                   onClick={() => setActiveWorldId(w.id)}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11.5px] font-semibold transition-colors ${
-                    active ? 'bg-[#121821] text-white' : 'bg-[#F7FAFC] text-[#121821]/70 hover:text-[#121821]'
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border-[1.5px] border-[#121821] text-[11.5px] font-bold transition-colors ${
+                    active ? 'bg-[#121821] text-white' : 'bg-[#EEF4FB] text-[#121821] hover:bg-[#DCEBFA]'
                   }`}
                 >
                   <span
-                    className="w-2 h-2 rounded-full"
+                    className="w-2.5 h-2.5 rounded-sm border border-white/40"
                     style={{ backgroundColor: w.accentHex }}
                   />
                   <span>{w.themeLabel}</span>

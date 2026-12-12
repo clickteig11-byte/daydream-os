@@ -49,9 +49,8 @@ export const CREATIVE_WORLDS: CreativeWorld[] = [
     accentSoftBg: 'rgba(255, 90, 31, 0.11)',
     accentShadow: 'rgba(255, 90, 31, 0.28)',
     skyAtmosphereFilter: 'saturate(1.03) hue-rotate(0deg) brightness(1)',
-    skyAtmosphereTint:
-      'linear-gradient(180deg, rgba(255, 168, 120, 0.08) 0%, rgba(255, 90, 31, 0.04) 45%, rgba(247, 250, 252, 0) 100%)',
-    horizonGlow: 'radial-gradient(circle at 50% 35%, rgba(255, 145, 90, 0.16), transparent 62%)',
+    skyAtmosphereTint: 'rgba(255, 168, 120, 0.06)',
+    horizonGlow: 'rgba(255, 145, 90, 0.05)',
     swatches: [
       { name: 'Sunlit Amber', hex: '#E6C27A' },
       { name: 'Terracotta Clay', hex: '#D98B7A' },
@@ -123,9 +122,8 @@ export const CREATIVE_WORLDS: CreativeWorld[] = [
     accentSoftBg: 'rgba(37, 99, 235, 0.11)',
     accentShadow: 'rgba(37, 99, 235, 0.28)',
     skyAtmosphereFilter: 'saturate(1.16) hue-rotate(-7deg) brightness(0.99)',
-    skyAtmosphereTint:
-      'linear-gradient(180deg, rgba(37, 99, 235, 0.14) 0%, rgba(91, 155, 213, 0.08) 50%, rgba(247, 250, 252, 0) 100%)',
-    horizonGlow: 'radial-gradient(circle at 50% 35%, rgba(37, 99, 235, 0.18), transparent 62%)',
+    skyAtmosphereTint: 'rgba(37, 99, 235, 0.08)',
+    horizonGlow: 'rgba(91, 155, 213, 0.06)',
     swatches: [
       { name: 'Cobalt Signal', hex: '#2563EB' },
       { name: 'Cerulean Air', hex: '#60A5FA' },
@@ -197,9 +195,8 @@ export const CREATIVE_WORLDS: CreativeWorld[] = [
     accentSoftBg: 'rgba(13, 148, 136, 0.11)',
     accentShadow: 'rgba(13, 148, 136, 0.26)',
     skyAtmosphereFilter: 'saturate(0.95) hue-rotate(-22deg) brightness(1.02)',
-    skyAtmosphereTint:
-      'linear-gradient(180deg, rgba(13, 148, 136, 0.14) 0%, rgba(94, 234, 212, 0.06) 50%, rgba(247, 250, 252, 0) 100%)',
-    horizonGlow: 'radial-gradient(circle at 50% 35%, rgba(13, 148, 136, 0.16), transparent 62%)',
+    skyAtmosphereTint: 'rgba(13, 148, 136, 0.08)',
+    horizonGlow: 'rgba(94, 234, 212, 0.05)',
     swatches: [
       { name: 'Verdigris', hex: '#0D9488' },
       { name: 'Seafoam Mist', hex: '#99F6E4' },

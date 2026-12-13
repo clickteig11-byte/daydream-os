@@ -227,18 +227,11 @@ export const CustomersAndPricing: React.FC<CustomersAndPricingProps> = ({
                   <button
                     type="button"
                     onClick={() => onSelectPlan(tier.id)}
-                    className={`w-full py-3.5 px-6 rounded-lg font-extrabold text-[13.5px] border-[1.5px] border-[#121821] transition-colors duration-200 ${
+                    className={`w-full py-3.5 px-6 rounded-lg font-extrabold text-[13.5px] border-[1.5px] border-[#121821] transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#121821] focus-visible:ring-offset-2 ${
                       isFeatured
-                        ? 'text-white'
+                        ? 'bg-[var(--dd-accent)] hover:bg-[var(--dd-accent-hover)] text-white'
                         : 'bg-[#121821] hover:bg-[#1E293B] text-white'
                     }`}
-                    style={
-                      isFeatured
-                        ? {
-                            backgroundColor: activeWorld.accentHex,
-                          }
-                        : undefined
-                    }
                   >
                     {tier.ctaLabel}
                   </button>

@@ -283,19 +283,21 @@ export const HeroStage: React.FC<HeroStageProps> = ({
                 type="text"
                 value={query}
                 onFocus={() => setDropdownOpen(true)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Escape') setDropdownOpen(false);
+                }}
                 onChange={(e) => {
                   setQuery(e.target.value);
                   setDropdownOpen(true);
                 }}
                 aria-label="Start a blank canvas or pick a template world"
                 placeholder="Start a blank canvas..."
-                className="flex-1 min-w-0 bg-transparent text-[#121821] placeholder:text-[#121821]/45 text-[13px] sm:text-[14.5px] font-semibold focus:outline-none"
+                className="flex-1 min-w-0 bg-transparent text-[#121821] placeholder:text-[#121821]/55 text-[13px] sm:text-[14.5px] font-semibold focus:outline-none"
               />
               <button
                 type="submit"
-                className="text-white font-bold text-[11px] sm:text-[12px] tracking-[0.06em] uppercase px-4 sm:px-5 py-2.5 sm:py-3 rounded-full inline-flex items-center gap-1.5 transition-colors duration-200 shrink-0 whitespace-nowrap"
+                className="bg-[var(--dd-accent)] hover:bg-[var(--dd-accent-hover)] text-white font-bold text-[11px] sm:text-[12px] tracking-[0.06em] uppercase px-4 sm:px-5 py-2.5 sm:py-3 rounded-full inline-flex items-center gap-1.5 transition-colors duration-200 shrink-0 whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#121821] focus-visible:ring-offset-2"
                 style={{
-                  backgroundColor: activeWorld.accentHex,
                   boxShadow: `0 6px 18px ${activeWorld.accentShadow}`,
                 }}
               >
@@ -311,7 +313,7 @@ export const HeroStage: React.FC<HeroStageProps> = ({
                 aria-label="Creative world template suggestions"
                 className="absolute left-2 right-2 top-full mt-2 bg-white rounded-xl p-2 shadow-[0_22px_50px_rgba(18,24,33,0.18)] border-[1.5px] border-[#121821] text-left"
               >
-                <div className="px-3 py-1.5 flex items-center justify-between text-[10px] font-bold tracking-[0.12em] uppercase text-[#121821]/55">
+                <div className="px-3 py-1.5 flex items-center justify-between text-[10px] font-bold tracking-[0.12em] uppercase text-[#121821]/65">
                   <span>Starter Creative Worlds (Switches Atmosphere)</span>
                   <span className="inline-flex items-center gap-1 text-[#121821]">
                     <Sparkles className="w-3 h-3" />

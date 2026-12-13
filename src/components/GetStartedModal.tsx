@@ -114,7 +114,7 @@ export const GetStartedModal: React.FC<GetStartedModalProps> = ({
               required
               value={workspaceName}
               onChange={(e) => setWorkspaceName(e.target.value)}
-              className="w-full rounded-lg bg-[#EEF4FB] border-[1.5px] border-[#121821] px-4 py-3 text-[14px] font-semibold text-[#121821] focus:outline-none"
+              className="w-full rounded-lg bg-[#EEF4FB] border-[1.5px] border-[#121821] px-4 py-3 text-[14px] font-semibold text-[#121821] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#121821]/30"
             />
           </div>
 
@@ -132,7 +132,7 @@ export const GetStartedModal: React.FC<GetStartedModalProps> = ({
               placeholder="maya@studiosolis.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full rounded-lg bg-[#EEF4FB] border-[1.5px] border-[#121821] px-4 py-3 text-[14px] font-semibold text-[#121821] placeholder:text-[#121821]/40 focus:outline-none"
+              className="w-full rounded-lg bg-[#EEF4FB] border-[1.5px] border-[#121821] px-4 py-3 text-[14px] font-semibold text-[#121821] placeholder:text-[#121821]/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#121821]/30"
             />
           </div>
 
@@ -201,10 +201,7 @@ export const GetStartedModal: React.FC<GetStartedModalProps> = ({
 
           <button
             type="submit"
-            className="w-full py-3.5 px-6 rounded-lg text-white font-extrabold text-[14px] border-[1.5px] border-[#121821] transition-colors duration-200"
-            style={{
-              backgroundColor: world.accentHex,
-            }}
+            className="w-full py-3.5 px-6 rounded-lg bg-[var(--dd-accent)] hover:bg-[var(--dd-accent-hover)] text-white font-extrabold text-[14px] border-[1.5px] border-[#121821] transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#121821] focus-visible:ring-offset-2"
           >
             Create &ldquo;{workspaceName || 'My Studio'}&rdquo; Canvas →
           </button>

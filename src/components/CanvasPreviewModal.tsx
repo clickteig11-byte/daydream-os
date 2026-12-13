@@ -35,6 +35,7 @@ export const CanvasPreviewModal: React.FC<CanvasPreviewModalProps> = ({
   useEffect(() => {
     setSelectedPinId(world.pins[0]?.id ?? '');
     setCustomPins([]);
+    setNewNoteText('');
   }, [worldId, world.pins]);
 
   useEffect(() => {
@@ -79,7 +80,7 @@ export const CanvasPreviewModal: React.FC<CanvasPreviewModalProps> = ({
         if (e.target === dialogRef.current) onClose();
       }}
       aria-labelledby="canvas-preview-title"
-      className="w-[95vw] max-w-[980px] rounded-[28px] bg-white p-0 shadow-[0_32px_90px_rgba(18,24,33,0.28)] border border-[#121821]/10 overflow-hidden"
+      className="w-[95vw] max-w-[980px] rounded-2xl bg-white p-0 shadow-[0_32px_90px_rgba(18,24,33,0.28)] border-[1.5px] border-[#121821] overflow-hidden"
     >
       {/* Top Canvas Chrome */}
       <div className="px-5 sm:px-7 py-4 bg-white border-b-[1.5px] border-[#121821] flex flex-wrap items-center justify-between gap-3">
@@ -179,14 +180,14 @@ export const CanvasPreviewModal: React.FC<CanvasPreviewModalProps> = ({
                       />
                       {pin.tag}
                     </span>
-                    <span className="text-[11px] font-bold text-[#121821]/55">
+                    <span className="text-[11px] font-bold text-[#121821]/65">
                       {pin.author}
                     </span>
                   </div>
                   <p className="font-fraunces font-bold text-[#121821] text-[16px] leading-snug mb-1">
                     {pin.title}
                   </p>
-                  <p className="text-[12.5px] text-[#121821]/70 leading-relaxed">
+                  <p className="text-[12.5px] text-[#121821]/75 leading-relaxed">
                     {pin.note}
                   </p>
                 </button>
@@ -204,12 +205,11 @@ export const CanvasPreviewModal: React.FC<CanvasPreviewModalProps> = ({
               value={newNoteText}
               onChange={(e) => setNewNoteText(e.target.value)}
               placeholder="Pin a quick note to this canvas..."
-              className="flex-1 min-w-0 bg-transparent text-[13px] font-medium text-[#121821] placeholder:text-[#121821]/45 focus:outline-none"
+              className="flex-1 min-w-0 bg-transparent text-[13px] font-medium text-[#121821] placeholder:text-[#121821]/55 focus:outline-none"
             />
             <button
               type="submit"
-              className="inline-flex items-center gap-1 text-white text-[11.5px] font-extrabold uppercase tracking-wider px-3.5 py-2 rounded-md border border-[#121821] shrink-0"
-              style={{ backgroundColor: world.accentHex }}
+              className="inline-flex items-center gap-1 bg-[var(--dd-accent)] hover:bg-[var(--dd-accent-hover)] text-white text-[11.5px] font-extrabold uppercase tracking-wider px-3.5 py-2 rounded-md border border-[#121821] shrink-0 transition-colors"
             >
               <Plus className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Pin Note</span>
@@ -221,7 +221,7 @@ export const CanvasPreviewModal: React.FC<CanvasPreviewModalProps> = ({
         <aside className="lg:col-span-4 bg-white p-5 sm:p-6 border-t-[1.5px] lg:border-t-0 lg:border-l-[1.5px] border-[#121821] flex flex-col justify-between gap-6">
           <div className="space-y-5">
             <div>
-              <p className="text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-[#121821]/55 mb-2">
+              <p className="text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-[#121821]/65 mb-2">
                 SELECTED PIN DETAILS
               </p>
               {activePin && (
@@ -246,7 +246,7 @@ export const CanvasPreviewModal: React.FC<CanvasPreviewModalProps> = ({
             </div>
 
             <div>
-              <p className="text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-[#121821]/55 mb-2.5">
+              <p className="text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-[#121821]/65 mb-2.5">
                 EXTRACTED PALETTE TOKENS
               </p>
               <div className="grid grid-cols-2 gap-2">
@@ -261,7 +261,7 @@ export const CanvasPreviewModal: React.FC<CanvasPreviewModalProps> = ({
                     />
                     <div className="min-w-0">
                       <p className="text-[11px] font-bold text-[#121821] truncate">{sw.name}</p>
-                      <p className="text-[10px] font-mono text-[#121821]/60">{sw.hex}</p>
+                      <p className="text-[10px] font-mono text-[#121821]/65">{sw.hex}</p>
                     </div>
                   </div>
                 ))}
@@ -275,10 +275,7 @@ export const CanvasPreviewModal: React.FC<CanvasPreviewModalProps> = ({
               onClose();
               onOpenWorkspaceSignup();
             }}
-            className="w-full py-3.5 px-5 rounded-lg text-white font-extrabold text-[13px] border-[1.5px] border-[#121821] inline-flex items-center justify-center gap-2 transition-transform hover:scale-[1.01]"
-            style={{
-              backgroundColor: world.accentHex,
-            }}
+            className="w-full py-3.5 px-5 rounded-lg bg-[var(--dd-accent)] hover:bg-[var(--dd-accent-hover)] text-white font-extrabold text-[13px] border-[1.5px] border-[#121821] inline-flex items-center justify-center gap-2 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#121821] focus-visible:ring-offset-2"
           >
             <span>Open in Full Workspace</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />

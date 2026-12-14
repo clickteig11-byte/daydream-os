@@ -67,11 +67,11 @@ export const ProductCapabilities: React.FC<ProductCapabilitiesProps> = ({ active
                 <article
                   key={cap.eyebrow}
                   style={{ transitionDelay: `${idx * 55}ms` }}
-                  className={`reveal-up ${gridVisible ? 'is-visible' : ''} bg-white rounded-xl p-7 sm:p-8 border-[1.5px] border-[#121821] shadow-[0_8px_0_rgba(18,24,33,0.06)] hover:-translate-y-1 transition-[transform,box-shadow] duration-300 flex flex-col justify-between gap-5`}
+                  className={`reveal-up ${gridVisible ? 'is-visible' : ''} group bg-white rounded-xl p-7 sm:p-8 border-[1.5px] border-[#121821] shadow-[0_8px_0_rgba(18,24,33,0.06)] hover:-translate-y-1.5 hover:shadow-[0_14px_0_rgba(18,24,33,0.09)] transition-[transform,box-shadow,opacity] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] flex flex-col justify-between gap-5`}
                 >
                   <div>
                     <div
-                      className="w-11 h-11 rounded-lg flex items-center justify-center mb-6 border-[1.5px] border-[#121821] text-white transition-colors duration-300"
+                      className="w-11 h-11 rounded-lg flex items-center justify-center mb-6 border-[1.5px] border-[#121821] text-white transition-[transform,background-color] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105 group-hover:-rotate-3"
                       style={{
                         backgroundColor: activeWorld.accentHex,
                       }}

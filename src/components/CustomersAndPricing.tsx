@@ -69,7 +69,7 @@ export const CustomersAndPricing: React.FC<CustomersAndPricingProps> = ({
                     key={story.id}
                     onMouseEnter={() => setActiveQuoteIndex(idx)}
                     onClick={() => setActiveQuoteIndex(idx)}
-                    className={`reveal-up ${custGridVisible ? 'is-visible' : ''} cursor-pointer rounded-xl p-7 sm:p-8 bg-[#EEF4FB] transition-[border-color,box-shadow,transform,opacity] duration-300 flex flex-col justify-between hover:-translate-y-1`}
+                    className={`reveal-up ${custGridVisible ? 'is-visible' : ''} cursor-pointer rounded-xl p-7 sm:p-8 bg-[#EEF4FB] transition-[border-color,box-shadow,transform,opacity] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] flex flex-col justify-between hover:-translate-y-1.5 hover:shadow-[0_12px_0_rgba(18,24,33,0.08)]`}
                     style={{
                       transitionDelay: `${idx * 55}ms`,
                       border: highlighted
@@ -178,10 +178,10 @@ export const CustomersAndPricing: React.FC<CustomersAndPricingProps> = ({
                 return (
                   <article
                     key={tier.id}
-                    className={`reveal-up ${priceGridVisible ? 'is-visible' : ''} rounded-xl bg-white p-7 sm:p-8 flex flex-col justify-between transition-[border-color,box-shadow,transform,opacity] duration-300 hover:-translate-y-1 ${
+                    className={`reveal-up ${priceGridVisible ? 'is-visible' : ''} rounded-xl bg-white p-7 sm:p-8 flex flex-col justify-between transition-[border-color,box-shadow,transform,opacity] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 ${
                       isFeatured
-                        ? 'shadow-[0_12px_0_rgba(18,24,33,0.12)] relative'
-                        : 'shadow-[0_6px_0_rgba(18,24,33,0.06)] border-[1.5px] border-[#121821]'
+                        ? 'shadow-[0_12px_0_rgba(18,24,33,0.12)] hover:shadow-[0_18px_0_rgba(18,24,33,0.14)] relative'
+                        : 'shadow-[0_6px_0_rgba(18,24,33,0.06)] hover:shadow-[0_14px_0_rgba(18,24,33,0.09)] border-[1.5px] border-[#121821]'
                     }`}
                     style={{
                       transitionDelay: `${idx * 55}ms`,
@@ -247,7 +247,7 @@ export const CustomersAndPricing: React.FC<CustomersAndPricingProps> = ({
                   <button
                     type="button"
                     onClick={() => onSelectPlan(tier.id)}
-                    className={`w-full py-3.5 px-6 rounded-lg font-extrabold text-[13.5px] border-[1.5px] border-[#121821] transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#121821] focus-visible:ring-offset-2 ${
+                    className={`w-full py-3.5 px-6 rounded-lg font-extrabold text-[13.5px] border-[1.5px] border-[#121821] transition-[transform,background-color,box-shadow] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:shadow-[0_8px_18px_rgba(18,24,33,0.16)] active:translate-y-0 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#121821] focus-visible:ring-offset-2 ${
                       isFeatured
                         ? 'bg-[var(--dd-accent)] hover:bg-[var(--dd-accent-hover)] text-white'
                         : 'bg-[#121821] hover:bg-[#1E293B] text-white'

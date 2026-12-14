@@ -179,36 +179,40 @@ export const HeroStage: React.FC<HeroStageProps> = ({
           className="pointer-events-none absolute inset-[-2%] z-0 will-change-transform transition-[filter] duration-700"
           style={{ filter: activeWorld.skyAtmosphereFilter }}
         >
-          <img
-            src="/assets/bg-surreal-sky-arch.jpg"
-            alt="Sunlit azure sky with diagonal sunbeams, sculptural cumulus clouds, and gleaming white travertine archway"
-            className="w-full h-full object-cover object-[center_58%] select-none"
-          />
-          {/* Dynamic theme atmospheric tint */}
-          <div
-            className="absolute inset-0 transition-colors duration-700"
-            style={{ background: activeWorld.skyAtmosphereTint }}
-            aria-hidden="true"
-          />
-          <div
-            className="absolute inset-0 transition-colors duration-700"
-            style={{ background: activeWorld.horizonGlow }}
-            aria-hidden="true"
-          />
+          <div className="dd-backdrop-settle relative w-full h-full">
+            <img
+              src="/assets/bg-surreal-sky-arch.jpg"
+              alt="Sunlit azure sky with diagonal sunbeams, sculptural cumulus clouds, and gleaming white travertine archway"
+              className="w-full h-full object-cover object-[center_58%] select-none"
+            />
+            {/* Dynamic theme atmospheric tint */}
+            <div
+              className="absolute inset-0 transition-colors duration-700"
+              style={{ background: activeWorld.skyAtmosphereTint }}
+              aria-hidden="true"
+            />
+            <div
+              className="absolute inset-0 transition-colors duration-700"
+              style={{ background: activeWorld.horizonGlow }}
+              aria-hidden="true"
+            />
+          </div>
         </div>
 
         {/* PLANE 3 (Surreal Parallax Props in Lower Sky & Around Archway) */}
         {/* Layer 3A: Moodboard Polaroids, Pushpins & Flowing Linen Ribbon (z-15) */}
         <div className="pointer-events-none absolute z-[15] bottom-[4%] sm:bottom-[5%] left-1/2 -translate-x-1/2 w-[132vw] sm:w-[86vw] lg:w-[68vw] max-w-[1060px]">
           <div ref={clusterRef} className="w-full will-change-transform">
-            <img
-              src="/assets/prop-moodboard-cluster.png"
-              alt="Floating sunlit architectural polaroid cards, glossy pushpins, woven linen swatches, and flowing cream ribbon"
-              className="w-full max-h-[41vh] h-auto object-contain select-none float-gentle-a"
-              style={{
-                filter: 'drop-shadow(0 18px 28px rgba(18, 24, 33, 0.14))',
-              }}
-            />
+            <div className="dd-prop-cluster">
+              <img
+                src="/assets/prop-moodboard-cluster.png"
+                alt="Floating sunlit architectural polaroid cards, glossy pushpins, woven linen swatches, and flowing cream ribbon"
+                className="w-full max-h-[41vh] h-auto object-contain select-none float-gentle-a"
+                style={{
+                  filter: 'drop-shadow(0 18px 28px rgba(18, 24, 33, 0.14))',
+                }}
+              />
+            </div>
           </div>
         </div>
 
@@ -217,14 +221,16 @@ export const HeroStage: React.FC<HeroStageProps> = ({
           ref={planeRef}
           className="pointer-events-none absolute z-[25] left-[3%] sm:left-[12%] lg:left-[17%] bottom-[7%] sm:bottom-[8.5%] w-[118px] sm:w-[178px] lg:w-[220px] will-change-transform"
         >
-          <img
-            src="/assets/prop-chrome-plane.png"
-            alt="Glossy polished chrome folded paper airplane gliding through sunlit clouds"
-            className="w-full h-auto object-contain select-none float-gentle-b"
-            style={{
-              filter: 'drop-shadow(0 20px 26px rgba(18, 24, 33, 0.18))',
-            }}
-          />
+          <div className="dd-prop-plane">
+            <img
+              src="/assets/prop-chrome-plane.png"
+              alt="Glossy polished chrome folded paper airplane gliding through sunlit clouds"
+              className="w-full h-auto object-contain select-none float-gentle-b"
+              style={{
+                filter: 'drop-shadow(0 20px 26px rgba(18, 24, 33, 0.18))',
+              }}
+            />
+          </div>
         </div>
 
         {/* Layer 3C: Iridescent Blue & Gold Glass Sphere (z-25, 1.1x scroll upward) */}
@@ -232,47 +238,53 @@ export const HeroStage: React.FC<HeroStageProps> = ({
           ref={sphereRef}
           className="pointer-events-none absolute z-[25] right-[4%] sm:right-[15%] lg:right-[22.5%] bottom-[21%] sm:bottom-[23%] w-[90px] sm:w-[132px] lg:w-[158px] will-change-transform"
         >
-          <img
-            src="/assets/prop-glass-sphere.png"
-            alt="Iridescent blue and warm gold crystal glass sphere floating weightlessly"
-            className="w-full h-auto object-contain select-none float-gentle-a"
-            style={{
-              filter: 'drop-shadow(0 22px 28px rgba(18, 24, 33, 0.16))',
-            }}
-          />
+          <div className="dd-prop-sphere">
+            <img
+              src="/assets/prop-glass-sphere.png"
+              alt="Iridescent blue and warm gold crystal glass sphere floating weightlessly"
+              className="w-full h-auto object-contain select-none float-gentle-a"
+              style={{
+                filter: 'drop-shadow(0 22px 28px rgba(18, 24, 33, 0.16))',
+              }}
+            />
+          </div>
         </div>
 
         {/* Layer 3D: Subtle Multiplayer Cursor Stamps (z-25) */}
         <div
           ref={cursorMayaRef}
           aria-hidden="true"
-          className="hidden sm:flex pointer-events-none absolute z-[25] right-[24%] lg:right-[27%] bottom-[13%] items-center gap-1.5"
+          className="hidden sm:flex pointer-events-none absolute z-[25] right-[24%] lg:right-[27%] bottom-[13%] items-center"
         >
-          <span className="bg-white text-[#121821] text-[11px] font-bold px-3 py-1 rounded-lg border-[1.5px] border-[#121821] shadow-[0_8px_20px_rgba(18,24,33,0.12)]">
-            {activeWorld.cursors.primary}
-          </span>
-          <svg viewBox="0 0 16 16" className="w-3.5 h-3.5 -mt-4 -ml-0.5 drop-shadow">
-            <path d="M2 2 L14 7 L8.5 9 L6.5 14.5 Z" fill="#121821" stroke="#FFFFFF" strokeWidth="1.5" />
-          </svg>
+          <div className="dd-prop-cursor-a flex items-center gap-1.5">
+            <span className="bg-white text-[#121821] text-[11px] font-bold px-3 py-1 rounded-lg border-[1.5px] border-[#121821] shadow-[0_8px_20px_rgba(18,24,33,0.12)]">
+              {activeWorld.cursors.primary}
+            </span>
+            <svg viewBox="0 0 16 16" className="w-3.5 h-3.5 -mt-4 -ml-0.5 drop-shadow">
+              <path d="M2 2 L14 7 L8.5 9 L6.5 14.5 Z" fill="#121821" stroke="#FFFFFF" strokeWidth="1.5" />
+            </svg>
+          </div>
         </div>
 
         <div
           ref={cursorLeoRef}
           aria-hidden="true"
-          className="hidden md:flex pointer-events-none absolute z-[25] right-[13%] lg:right-[16%] bottom-[7.5%] items-center gap-1.5"
+          className="hidden md:flex pointer-events-none absolute z-[25] right-[13%] lg:right-[16%] bottom-[7.5%] items-center"
         >
-          <svg viewBox="0 0 16 16" className="w-3.5 h-3.5 -mt-4 -mr-0.5 drop-shadow">
-            <path
-              d="M14 2 L2 7 L7.5 9 L9.5 14.5 Z"
-              fill={activeWorld.accentHex}
-              stroke="#FFFFFF"
-              strokeWidth="1.5"
-              className="transition-colors duration-300"
-            />
-          </svg>
-          <span className="bg-white text-[#121821] text-[11px] font-bold px-3 py-1 rounded-lg border-[1.5px] border-[#121821] shadow-[0_8px_20px_rgba(18,24,33,0.12)]">
-            {activeWorld.cursors.secondary}
-          </span>
+          <div className="dd-prop-cursor-b flex items-center gap-1.5">
+            <svg viewBox="0 0 16 16" className="w-3.5 h-3.5 -mt-4 -mr-0.5 drop-shadow">
+              <path
+                d="M14 2 L2 7 L7.5 9 L9.5 14.5 Z"
+                fill={activeWorld.accentHex}
+                stroke="#FFFFFF"
+                strokeWidth="1.5"
+                className="transition-colors duration-300"
+              />
+            </svg>
+            <span className="bg-white text-[#121821] text-[11px] font-bold px-3 py-1 rounded-lg border-[1.5px] border-[#121821] shadow-[0_8px_20px_rgba(18,24,33,0.12)]">
+              {activeWorld.cursors.secondary}
+            </span>
+          </div>
         </div>
 
         {/* PLANE 2 (z-20): Centered Editorial Hero Block */}
@@ -281,29 +293,33 @@ export const HeroStage: React.FC<HeroStageProps> = ({
           className="relative z-20 w-full max-w-[1160px] mx-auto px-4 sm:px-6 pt-[74px] sm:pt-[82px] xl:pt-[94px] flex flex-col items-center text-center will-change-transform"
         >
           {/* Crisp Bold Editorial Tracking (no pill box) */}
-          <div className="inline-flex items-center gap-2 text-[11px] sm:text-[12px] font-extrabold tracking-[0.22em] uppercase text-[#121821] mb-2.5 sm:mb-3.5">
+          <div className="dd-enter-eyebrow inline-flex items-center gap-2 text-[11px] sm:text-[12px] font-extrabold tracking-[0.22em] uppercase text-[#121821] mb-2.5 sm:mb-3.5">
             <span style={{ color: activeWorld.accentHex }} className="transition-colors duration-300">
               ✦
             </span>
             <span>THE VISUAL OS FOR CREATIVE MINDS</span>
           </div>
 
-          {/* Massive Centered Fraunces Editorial Serif Headline */}
+          {/* Massive Centered Fraunces Editorial Serif Headline — Masked Per-Line Reveal */}
           <h1 className="font-fraunces font-black text-[#121821] text-[clamp(3.8rem,7.6vw,7.6rem)] leading-[0.88] tracking-[-0.04em] max-w-[1120px]">
-            <span className="block">THINK OUT OF</span>
-            <span className="block">THIS WORLD.</span>
+            <span className="block overflow-hidden py-[0.04em] -my-[0.04em]">
+              <span className="block dd-reveal-line dd-line-1">THINK OUT OF</span>
+            </span>
+            <span className="block overflow-hidden py-[0.04em] -my-[0.04em]">
+              <span className="block dd-reveal-line dd-line-2">THIS WORLD.</span>
+            </span>
           </h1>
 
           {/* Concise Centered Subheadline */}
-          <p className="mt-3.5 sm:mt-4.5 text-[14px] sm:text-[16.5px] leading-[1.45] font-semibold text-[#121821]/85 max-w-[540px]">
+          <p className="dd-enter-sub mt-3.5 sm:mt-4.5 text-[14px] sm:text-[16.5px] leading-[1.45] font-semibold text-[#121821]/85 max-w-[540px]">
             The collaborative visual workspace where scattered inspiration becomes reality. Built for teams who think in pictures.
           </p>
 
           {/* Interactive Floating Command Pill + Live Template Dropdown */}
-          <div ref={commandBoxRef} className="relative z-40 mt-4 sm:mt-5 w-full max-w-[560px]">
+          <div ref={commandBoxRef} className="dd-enter-dock relative z-40 mt-4 sm:mt-5 w-full max-w-[560px]">
             <form
               onSubmit={handleSubmit}
-              className="bg-white rounded-full p-1.5 sm:p-2 pl-4 sm:pl-5 flex items-center gap-2 shadow-[0_18px_45px_rgba(18,24,33,0.16)] border-[1.5px] border-[#121821]"
+              className="bg-white rounded-full p-1.5 sm:p-2 pl-4 sm:pl-5 flex items-center gap-2 shadow-[0_18px_45px_rgba(18,24,33,0.16)] border-[1.5px] border-[#121821] transition-[transform,box-shadow] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:shadow-[0_24px_54px_rgba(18,24,33,0.20)] focus-within:-translate-y-0.5 focus-within:shadow-[0_24px_54px_rgba(18,24,33,0.22)]"
             >
               <Search className="w-4 h-4 text-[#121821]/60 shrink-0" aria-hidden="true" />
               <input
@@ -323,13 +339,13 @@ export const HeroStage: React.FC<HeroStageProps> = ({
               />
               <button
                 type="submit"
-                className="bg-[var(--dd-accent)] hover:bg-[var(--dd-accent-hover)] text-white font-bold text-[11px] sm:text-[12px] tracking-[0.06em] uppercase px-4 sm:px-5 py-2.5 sm:py-3 rounded-full inline-flex items-center gap-1.5 transition-colors duration-200 shrink-0 whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#121821] focus-visible:ring-offset-2"
+                className="group/btn bg-[var(--dd-accent)] hover:bg-[var(--dd-accent-hover)] text-white font-bold text-[11px] sm:text-[12px] tracking-[0.06em] uppercase px-4 sm:px-5 py-2.5 sm:py-3 rounded-full inline-flex items-center gap-1.5 transition-[transform,background-color,box-shadow] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97] shrink-0 whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#121821] focus-visible:ring-offset-2"
                 style={{
                   boxShadow: `0 6px 18px ${activeWorld.accentShadow}`,
                 }}
               >
                 <span>LAUNCH STUDIO</span>
-                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/btn:translate-x-0.5" aria-hidden="true" />
               </button>
             </form>
 
@@ -338,7 +354,7 @@ export const HeroStage: React.FC<HeroStageProps> = ({
               <div
                 role="listbox"
                 aria-label="Creative world template suggestions"
-                className="absolute left-2 right-2 top-full mt-2 bg-white rounded-xl p-2 shadow-[0_22px_50px_rgba(18,24,33,0.18)] border-[1.5px] border-[#121821] text-left"
+                className="dd-dropdown-in absolute left-2 right-2 top-full mt-2 bg-white rounded-xl p-2 shadow-[0_22px_50px_rgba(18,24,33,0.18)] border-[1.5px] border-[#121821] text-left"
               >
                 <div className="px-3 py-1.5 flex items-center justify-between text-[10px] font-bold tracking-[0.12em] uppercase text-[#121821]/65">
                   <span>Starter Creative Worlds (Switches Atmosphere)</span>
@@ -358,7 +374,7 @@ export const HeroStage: React.FC<HeroStageProps> = ({
                           role="option"
                           aria-selected={isActive}
                           onClick={() => handlePickSuggestion(world)}
-                          className="w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-lg transition-colors text-left hover:bg-[#EEF4FB]"
+                          className="w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-lg transition-[transform,background-color] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] text-left hover:bg-[#EEF4FB] hover:translate-x-0.5 active:scale-[0.99]"
                           style={isActive ? { backgroundColor: '#EEF4FB' } : undefined}
                         >
                           <div className="flex items-center gap-2.5 min-w-0">
@@ -388,7 +404,7 @@ export const HeroStage: React.FC<HeroStageProps> = ({
                         setDropdownOpen(false);
                         onLaunchStudio(query.trim());
                       }}
-                      className="w-full flex items-center justify-between px-3 py-2.5 rounded-lg hover:bg-[#EEF4FB] text-left"
+                      className="w-full flex items-center justify-between px-3 py-2.5 rounded-lg hover:bg-[#EEF4FB] transition-[transform,background-color] duration-200 hover:translate-x-0.5 text-left"
                     >
                       <span className="text-[13px] font-semibold text-[#121821]">
                         Create blank canvas: &ldquo;{query}&rdquo;
@@ -411,10 +427,10 @@ export const HeroStage: React.FC<HeroStageProps> = ({
         <div ref={scrollStampRef} className="relative z-30 pb-5 sm:pb-7 will-change-transform">
           <a
             href="#product"
-            className="inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] font-bold tracking-[0.14em] uppercase text-[#121821] bg-white px-4 py-1.5 rounded-lg border-[1.5px] border-[#121821] shadow-[0_6px_16px_rgba(18,24,33,0.1)] hover:bg-[#EEF4FB] transition-colors"
+            className="dd-enter-stamp group/stamp inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] font-bold tracking-[0.14em] uppercase text-[#121821] bg-white px-4 py-1.5 rounded-lg border-[1.5px] border-[#121821] shadow-[0_6px_16px_rgba(18,24,33,0.1)] hover:bg-[#EEF4FB] hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(18,24,33,0.14)] active:translate-y-0 active:scale-[0.98] transition-[transform,box-shadow,background-color] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)]"
           >
             <span>SCROLL TO EXPLORE THE VISUAL CANVAS</span>
-            <ArrowDown className="w-3 h-3" aria-hidden="true" />
+            <ArrowDown className="w-3 h-3 transition-transform duration-200 group-hover/stamp:translate-y-0.5" aria-hidden="true" />
           </a>
         </div>
       </div>

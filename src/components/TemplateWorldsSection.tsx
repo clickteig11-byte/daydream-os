@@ -64,10 +64,10 @@ export const TemplateWorldsSection: React.FC<TemplateWorldsSectionProps> = ({
                 <article
                   key={world.id}
                   onClick={() => onSelectWorld(world.id)}
-                  className={`reveal-up ${gridVisible ? 'is-visible' : ''} group cursor-pointer rounded-xl bg-white p-6 sm:p-7 transition-[transform,box-shadow,border-color,opacity] duration-300 flex flex-col justify-between ${
+                  className={`reveal-up ${gridVisible ? 'is-visible' : ''} group cursor-pointer rounded-xl bg-white p-6 sm:p-7 transition-[transform,box-shadow,border-color,opacity] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] active:scale-[0.99] flex flex-col justify-between ${
                     isSelected
-                      ? '-translate-y-1 shadow-[0_14px_0_rgba(18,24,33,0.12)]'
-                      : 'shadow-[0_6px_0_rgba(18,24,33,0.06)] hover:-translate-y-0.5'
+                      ? '-translate-y-1.5 shadow-[0_14px_0_rgba(18,24,33,0.12)]'
+                      : 'shadow-[0_6px_0_rgba(18,24,33,0.06)] hover:-translate-y-1.5 hover:shadow-[0_14px_0_rgba(18,24,33,0.09)]'
                   }`}
                   style={{
                     transitionDelay: `${idx * 55}ms`,
@@ -169,13 +169,13 @@ export const TemplateWorldsSection: React.FC<TemplateWorldsSectionProps> = ({
                       onSelectWorld(world.id);
                       onPreviewWorld(world.id);
                     }}
-                    className="inline-flex items-center gap-1.5 text-[12.5px] font-bold text-white px-4 py-2 rounded-lg border-[1.5px] border-[#121821] transition-transform duration-150 hover:scale-[1.02]"
+                    className="group/preview inline-flex items-center gap-1.5 text-[12.5px] font-bold text-white px-4 py-2 rounded-lg border-[1.5px] border-[#121821] transition-[transform,box-shadow] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:shadow-[0_6px_14px_rgba(18,24,33,0.16)] active:translate-y-0 active:scale-[0.97]"
                     style={{
                       backgroundColor: world.accentHex,
                     }}
                   >
                     <span>Preview Canvas</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                    <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/preview:translate-x-0.5 group-hover/preview:-translate-y-0.5" aria-hidden="true" />
                   </button>
                 </div>
               </article>

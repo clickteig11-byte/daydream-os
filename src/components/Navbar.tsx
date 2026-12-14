@@ -48,38 +48,40 @@ export const Navbar: React.FC<NavbarProps & { accentHex: string }> = ({
     >
       <nav
         aria-label="Primary navigation"
-        className="max-w-[1280px] mx-auto px-4 sm:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-3 sm:gap-6"
+        className="dd-nav-enter max-w-[1280px] mx-auto px-4 sm:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-3 sm:gap-6"
       >
         <a
           href="#top"
-          className="inline-flex items-center gap-2 text-[#121821] font-extrabold tracking-[-0.025em] text-[14px] sm:text-[16px] shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#121821] rounded-lg px-1 py-0.5"
+          className="group inline-flex items-center gap-2 text-[#121821] font-extrabold tracking-[-0.025em] text-[14px] sm:text-[16px] shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#121821] rounded-lg px-1 py-0.5 transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] active:scale-[0.98]"
         >
-          <DaydreamLogoMark accentHex={accentHex} />
+          <span className="transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-0.5 group-hover:-rotate-3">
+            <DaydreamLogoMark accentHex={accentHex} />
+          </span>
           <span>DAYDREAM</span>
         </a>
 
         <div className="flex items-center gap-3.5 sm:gap-8 text-[12px] sm:text-[14px] font-semibold text-[#121821]/85">
           <a
             href="#product"
-            className="hidden sm:inline-block hover:text-[#121821] transition-colors whitespace-nowrap"
+            className="hidden sm:inline-block hover:text-[#121821] transition-[color,transform] duration-200 hover:-translate-y-0.5 whitespace-nowrap"
           >
             Product
           </a>
           <a
             href="#templates"
-            className="hover:text-[#121821] transition-colors whitespace-nowrap"
+            className="hover:text-[#121821] transition-[color,transform] duration-200 hover:-translate-y-0.5 whitespace-nowrap"
           >
             Templates
           </a>
           <a
             href="#customers"
-            className="hidden md:inline-block hover:text-[#121821] transition-colors whitespace-nowrap"
+            className="hidden md:inline-block hover:text-[#121821] transition-[color,transform] duration-200 hover:-translate-y-0.5 whitespace-nowrap"
           >
             Customers
           </a>
           <a
             href="#pricing"
-            className="hover:text-[#121821] transition-colors whitespace-nowrap"
+            className="hover:text-[#121821] transition-[color,transform] duration-200 hover:-translate-y-0.5 whitespace-nowrap"
           >
             Pricing
           </a>
@@ -88,7 +90,7 @@ export const Navbar: React.FC<NavbarProps & { accentHex: string }> = ({
         <button
           type="button"
           onClick={onOpenGetStarted}
-          className="bg-[#121821] hover:bg-[#1E293B] text-white font-semibold text-[11.5px] sm:text-[13.5px] px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full transition-colors duration-150 whitespace-nowrap shrink-0 shadow-[0_6px_18px_rgba(18,24,33,0.14)]"
+          className="bg-[#121821] hover:bg-[#1E293B] text-white font-semibold text-[11.5px] sm:text-[13.5px] px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full transition-[transform,background-color,box-shadow] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(18,24,33,0.2)] active:translate-y-0 active:scale-[0.97] whitespace-nowrap shrink-0 shadow-[0_6px_18px_rgba(18,24,33,0.14)]"
         >
           <span className="sm:hidden">Get Started</span>
           <span className="hidden sm:inline">Get Started Free</span>

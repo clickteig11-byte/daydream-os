@@ -109,8 +109,8 @@ export function App() {
                   key={w.id}
                   type="button"
                   onClick={() => setActiveWorldId(w.id)}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border-[1.5px] border-[#121821] text-[11.5px] font-bold transition-colors ${
-                    active ? 'bg-[#121821] text-white' : 'bg-[#EEF4FB] text-[#121821] hover:bg-[#DCEBFA]'
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border-[1.5px] border-[#121821] text-[11.5px] font-bold transition-[transform,background-color,color,box-shadow] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97] ${
+                    active ? 'bg-[#121821] text-white shadow-[0_4px_12px_rgba(18,24,33,0.14)]' : 'bg-[#EEF4FB] text-[#121821] hover:bg-[#DCEBFA]'
                   }`}
                 >
                   <span

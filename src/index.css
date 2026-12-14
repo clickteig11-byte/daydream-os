@@ -90,6 +90,162 @@ body {
   animation: gentleFloatB 7.8s ease-in-out infinite;
 }
 
+/* MotionSites.ai-caliber Hero Load-In Choreography (~950ms total) */
+@keyframes ddBackdropSettle {
+  0% {
+    transform: scale(1.06);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes ddMaskRise {
+  0% {
+    transform: translate3d(0, 105%, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes ddFadeUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes ddDockRise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes ddNavEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -14px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes ddPropRise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes ddDropdownIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.dd-backdrop-settle {
+  animation: ddBackdropSettle 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: transform;
+}
+
+.dd-nav-enter {
+  animation: ddNavEnter 620ms cubic-bezier(0.16, 1, 0.3, 1) 60ms both;
+}
+
+.dd-reveal-line {
+  animation: ddMaskRise 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: transform;
+}
+
+.dd-line-1 {
+  animation-delay: 120ms;
+}
+
+.dd-line-2 {
+  animation-delay: 200ms;
+}
+
+.dd-enter-eyebrow {
+  animation: ddFadeUp 540ms cubic-bezier(0.16, 1, 0.3, 1) 80ms both;
+}
+
+.dd-enter-sub {
+  animation: ddFadeUp 580ms cubic-bezier(0.16, 1, 0.3, 1) 280ms both;
+}
+
+.dd-enter-dock {
+  animation: ddDockRise 600ms cubic-bezier(0.16, 1, 0.3, 1) 340ms both;
+}
+
+.dd-enter-stamp {
+  animation: ddFadeUp 470ms cubic-bezier(0.16, 1, 0.3, 1) 480ms both;
+}
+
+.dd-prop-cluster {
+  animation: ddPropRise 680ms cubic-bezier(0.16, 1, 0.3, 1) 240ms both;
+}
+
+.dd-prop-plane {
+  animation: ddPropRise 630ms cubic-bezier(0.16, 1, 0.3, 1) 320ms both;
+}
+
+.dd-prop-sphere {
+  animation: ddPropRise 560ms cubic-bezier(0.16, 1, 0.3, 1) 390ms both;
+}
+
+.dd-prop-cursor-a {
+  animation: ddFadeUp 430ms cubic-bezier(0.16, 1, 0.3, 1) 460ms both;
+}
+
+.dd-prop-cursor-b {
+  animation: ddFadeUp 430ms cubic-bezier(0.16, 1, 0.3, 1) 520ms both;
+}
+
+.dd-dropdown-in {
+  animation: ddDropdownIn 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dd-backdrop-settle,
+  .dd-nav-enter,
+  .dd-reveal-line,
+  .dd-enter-eyebrow,
+  .dd-enter-sub,
+  .dd-enter-dock,
+  .dd-enter-stamp,
+  .dd-prop-cluster,
+  .dd-prop-plane,
+  .dd-prop-sphere,
+  .dd-prop-cursor-a,
+  .dd-prop-cursor-b,
+  .dd-dropdown-in {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
 dialog::backdrop {
   background: rgba(18, 24, 33, 0.36);
   backdrop-filter: blur(8px);

@@ -6,6 +6,7 @@ import {
   PRICING_TIERS,
   PricingTier,
 } from '../data/daydreamData';
+import { useRevealOnScroll, useScrollParallax } from '../hooks/useScrollMotion';
 
 interface CustomersAndPricingProps {
   activeWorld: CreativeWorld;
@@ -22,70 +23,84 @@ export const CustomersAndPricing: React.FC<CustomersAndPricingProps> = ({
 }) => {
   const [activeQuoteIndex, setActiveQuoteIndex] = useState(0);
 
+  const { ref: custHeaderRef, visible: custHeaderVisible } = useRevealOnScroll();
+  const { ref: custGridRef, visible: custGridVisible } = useRevealOnScroll();
+  const custParallaxRef = useScrollParallax(14);
+
+  const { ref: priceHeaderRef, visible: priceHeaderVisible } = useRevealOnScroll();
+  const { ref: priceGridRef, visible: priceGridVisible } = useRevealOnScroll();
+  const priceParallaxRef = useScrollParallax(16);
+
   return (
     <>
       {/* Customer Editorial Strip */}
       <section
         id="customers"
-        className="relative bg-white py-16 sm:py-24 px-5 sm:px-8 border-y-[1.5px] border-[#121821]"
+        className="relative bg-white py-20 sm:py-28 px-5 sm:px-8 border-y-[1.5px] border-[#121821]"
       >
-        <div className="max-w-[1140px] mx-auto">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 sm:mb-12 pb-8 border-b-[1.5px] border-[#121821]">
-            <div>
+        <div className="max-w-[1160px] mx-auto">
+          <div
+            ref={custHeaderRef}
+            className={`reveal-up ${custHeaderVisible ? 'is-visible' : ''} flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 sm:mb-14 pb-10 border-b-[1.5px] border-[#121821]`}
+          >
+            <div className="max-w-[740px]">
               <p
-                className="text-[11px] font-extrabold tracking-[0.18em] uppercase mb-2.5 transition-colors duration-300"
+                className="text-[11.5px] font-extrabold tracking-[0.2em] uppercase mb-3 transition-colors duration-300"
                 style={{ color: activeWorld.accentHex }}
               >
                 CUSTOMER STORIES
               </p>
-              <h2 className="font-fraunces font-black text-[#121821] text-[clamp(1.95rem,3.8vw,2.9rem)] leading-[1.02] tracking-[-0.03em]">
+              <h2 className="font-fraunces font-black text-[#121821] text-[clamp(2.4rem,4.8vw,4.1rem)] leading-[0.96] tracking-[-0.035em]">
                 Where art directors &amp; product teams build worlds.
               </h2>
             </div>
 
-            <div className="inline-flex items-center gap-2 text-[12px] font-extrabold uppercase tracking-wider text-[#121821] bg-[#EEF4FB] px-3.5 py-2 rounded-lg border-[1.5px] border-[#121821] whitespace-nowrap shrink-0 tabular-nums">
+            <div className="inline-flex items-center gap-2 text-[12px] font-extrabold uppercase tracking-wider text-[#121821] bg-[#EEF4FB] px-3.5 py-2 rounded-lg border-[1.5px] border-[#121821] whitespace-nowrap shrink-0 tabular-nums self-start sm:self-auto">
               <span>12,400+ creative studios</span>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {CUSTOMER_STORIES.map((story, idx) => {
-              const highlighted = idx === activeQuoteIndex;
-              return (
-                <blockquote
-                  key={story.id}
-                  onMouseEnter={() => setActiveQuoteIndex(idx)}
-                  onClick={() => setActiveQuoteIndex(idx)}
-                  className="cursor-pointer rounded-xl p-7 sm:p-8 bg-[#EEF4FB] transition-[border-color,box-shadow] duration-300 flex flex-col justify-between"
-                  style={{
-                    border: highlighted
-                      ? `2px solid ${activeWorld.accentHex}`
-                      : '1.5px solid #121821',
-                  }}
-                >
-                  <p className="font-fraunces font-bold text-[#121821] text-[18px] sm:text-[19px] leading-[1.4] tracking-[-0.015em] mb-7">
-                    &ldquo;{story.quote}&rdquo;
-                  </p>
+          <div ref={custParallaxRef} className="will-change-transform">
+            <div ref={custGridRef} className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {CUSTOMER_STORIES.map((story, idx) => {
+                const highlighted = idx === activeQuoteIndex;
+                return (
+                  <blockquote
+                    key={story.id}
+                    onMouseEnter={() => setActiveQuoteIndex(idx)}
+                    onClick={() => setActiveQuoteIndex(idx)}
+                    className={`reveal-up ${custGridVisible ? 'is-visible' : ''} cursor-pointer rounded-xl p-7 sm:p-8 bg-[#EEF4FB] transition-[border-color,box-shadow,transform,opacity] duration-300 flex flex-col justify-between hover:-translate-y-1`}
+                    style={{
+                      transitionDelay: `${idx * 55}ms`,
+                      border: highlighted
+                        ? `2px solid ${activeWorld.accentHex}`
+                        : '1.5px solid #121821',
+                    }}
+                  >
+                    <p className="font-fraunces font-bold text-[#121821] text-[18px] sm:text-[19px] leading-[1.4] tracking-[-0.015em] mb-7">
+                      &ldquo;{story.quote}&rdquo;
+                    </p>
 
-                  <footer className="flex items-center justify-between gap-3 pt-4 border-t-[1.5px] border-[#121821]">
-                    <div>
-                      <p className="text-[13.5px] font-extrabold text-[#121821]">{story.author}</p>
-                      <p className="text-[12px] text-[#121821]/70">
-                        {story.role}, {story.studio}
-                      </p>
-                    </div>
-                    <span
-                      className="text-[10.5px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-white border-[1.5px] border-[#121821] shrink-0"
-                      style={{
-                        color: activeWorld.accentHex,
-                      }}
-                    >
-                      {story.studio}
-                    </span>
-                  </footer>
-                </blockquote>
-              );
-            })}
+                    <footer className="flex items-center justify-between gap-3 pt-4 border-t-[1.5px] border-[#121821]">
+                      <div>
+                        <p className="text-[13.5px] font-extrabold text-[#121821]">{story.author}</p>
+                        <p className="text-[12px] text-[#121821]/70">
+                          {story.role}, {story.studio}
+                        </p>
+                      </div>
+                      <span
+                        className="text-[10.5px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-white border-[1.5px] border-[#121821] shrink-0"
+                        style={{
+                          color: activeWorld.accentHex,
+                        }}
+                      >
+                        {story.studio}
+                      </span>
+                    </footer>
+                  </blockquote>
+                );
+              })}
+            </div>
           </div>
         </div>
       </section>
@@ -93,20 +108,23 @@ export const CustomersAndPricing: React.FC<CustomersAndPricingProps> = ({
       {/* Transparent Pricing Table */}
       <section
         id="pricing"
-        className="relative bg-[#F7FAFC] py-20 sm:py-28 px-5 sm:px-8"
+        className="relative bg-[#F7FAFC] py-24 sm:py-32 px-5 sm:px-8"
       >
-        <div className="max-w-[1140px] mx-auto">
-          <div className="text-center max-w-[620px] mx-auto mb-12 sm:mb-14">
+        <div className="max-w-[1160px] mx-auto">
+          <div
+            ref={priceHeaderRef}
+            className={`reveal-up ${priceHeaderVisible ? 'is-visible' : ''} text-center max-w-[780px] mx-auto mb-14 sm:mb-16`}
+          >
             <p
-              className="text-[11px] font-extrabold tracking-[0.18em] uppercase mb-3 transition-colors duration-300"
+              className="text-[11.5px] font-extrabold tracking-[0.2em] uppercase mb-3.5 transition-colors duration-300"
               style={{ color: activeWorld.accentHex }}
             >
               TRANSPARENT PRICING
             </p>
-            <h2 className="font-fraunces font-black text-[#121821] text-[clamp(2.1rem,4.2vw,3.25rem)] leading-[1.02] tracking-[-0.03em] mb-4">
+            <h2 className="font-fraunces font-black text-[#121821] text-[clamp(2.65rem,5.4vw,4.6rem)] leading-[0.95] tracking-[-0.035em] mb-5">
               Start in open sky. Scale with your studio.
             </h2>
-            <p className="text-[14.5px] font-medium text-[#121821]/75 mb-7">
+            <p className="text-[15px] sm:text-[16px] font-medium text-[#121821]/75 mb-8 max-w-[540px] mx-auto">
               No seat traps or opaque enterprise quotes. Switch plans or export your worlds anytime.
             </p>
 
@@ -150,26 +168,28 @@ export const CustomersAndPricing: React.FC<CustomersAndPricingProps> = ({
           </div>
 
           {/* 3-Tier Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-7 items-stretch">
-            {PRICING_TIERS.map((tier) => {
-              const price =
-                billingCycle === 'annual' ? tier.annualPrice : tier.monthlyPrice;
-              const isFeatured = Boolean(tier.featured);
+          <div ref={priceParallaxRef} className="will-change-transform">
+            <div ref={priceGridRef} className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-7 items-stretch">
+              {PRICING_TIERS.map((tier, idx) => {
+                const price =
+                  billingCycle === 'annual' ? tier.annualPrice : tier.monthlyPrice;
+                const isFeatured = Boolean(tier.featured);
 
-              return (
-                <article
-                  key={tier.id}
-                  className={`rounded-xl bg-white p-7 sm:p-8 flex flex-col justify-between transition-[border-color,box-shadow] duration-300 ${
-                    isFeatured
-                      ? 'shadow-[0_12px_0_rgba(18,24,33,0.12)] relative'
-                      : 'shadow-[0_6px_0_rgba(18,24,33,0.06)] border-[1.5px] border-[#121821]'
-                  }`}
-                  style={
-                    isFeatured
-                      ? { border: `2px solid ${activeWorld.accentHex}` }
-                      : undefined
-                  }
-                >
+                return (
+                  <article
+                    key={tier.id}
+                    className={`reveal-up ${priceGridVisible ? 'is-visible' : ''} rounded-xl bg-white p-7 sm:p-8 flex flex-col justify-between transition-[border-color,box-shadow,transform,opacity] duration-300 hover:-translate-y-1 ${
+                      isFeatured
+                        ? 'shadow-[0_12px_0_rgba(18,24,33,0.12)] relative'
+                        : 'shadow-[0_6px_0_rgba(18,24,33,0.06)] border-[1.5px] border-[#121821]'
+                    }`}
+                    style={{
+                      transitionDelay: `${idx * 55}ms`,
+                      ...(isFeatured
+                        ? { border: `2px solid ${activeWorld.accentHex}` }
+                        : {}),
+                    }}
+                  >
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-3">
                       <h3 className="font-fraunces font-extrabold text-[#121821] text-[24px]">
@@ -238,6 +258,7 @@ export const CustomersAndPricing: React.FC<CustomersAndPricingProps> = ({
                 </article>
               );
             })}
+            </div>
           </div>
         </div>
       </section>

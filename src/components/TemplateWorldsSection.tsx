@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowUpRight, Check } from 'lucide-react';
 import { CREATIVE_WORLDS, CreativeWorld, CreativeWorldId } from '../data/daydreamData';
+import { useRevealOnScroll, useScrollParallax } from '../hooks/useScrollMotion';
 
 interface TemplateWorldsSectionProps {
   activeWorldId: CreativeWorldId;
@@ -16,27 +17,34 @@ export const TemplateWorldsSection: React.FC<TemplateWorldsSectionProps> = ({
   const activeWorld: CreativeWorld =
     CREATIVE_WORLDS.find((w) => w.id === activeWorldId) ?? CREATIVE_WORLDS[0];
 
+  const { ref: headerRef, visible: headerVisible } = useRevealOnScroll();
+  const { ref: gridRef, visible: gridVisible } = useRevealOnScroll();
+  const parallaxRef = useScrollParallax(18);
+
   return (
     <section
       id="templates"
-      className="relative bg-[#EEF4FB] py-16 sm:py-24 px-5 sm:px-8 border-t-[1.5px] border-[#121821]"
+      className="relative bg-[#EEF4FB] py-20 sm:py-28 px-5 sm:px-8 border-t-[1.5px] border-[#121821]"
     >
-      <div className="max-w-[1140px] mx-auto">
+      <div className="max-w-[1160px] mx-auto">
         {/* Section Heading + Live Theme Indicator */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 pb-8 border-b-[1.5px] border-[#121821]">
-          <div className="max-w-[620px]">
+        <div
+          ref={headerRef}
+          className={`reveal-up ${headerVisible ? 'is-visible' : ''} flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 pb-10 border-b-[1.5px] border-[#121821]`}
+        >
+          <div className="max-w-[740px]">
             <p
-              className="text-[11px] font-extrabold tracking-[0.18em] uppercase mb-3 transition-colors duration-300"
+              className="text-[11.5px] font-extrabold tracking-[0.2em] uppercase mb-3.5 transition-colors duration-300"
               style={{ color: activeWorld.accentHex }}
             >
               STARTER CANVAS WORLDS
             </p>
-            <h2 className="font-fraunces font-black text-[#121821] text-[clamp(2.1rem,4.2vw,3.3rem)] leading-[1.0] tracking-[-0.03em]">
+            <h2 className="font-fraunces font-black text-[#121821] text-[clamp(2.65rem,5.4vw,4.6rem)] leading-[0.95] tracking-[-0.035em]">
               Pick a world. Watch the entire workspace shift to match.
             </h2>
           </div>
 
-          <div className="inline-flex items-center gap-2.5 bg-white px-4 py-2.5 rounded-lg border-[1.5px] border-[#121821] self-start md:self-auto">
+          <div className="inline-flex items-center gap-2.5 bg-white px-4 py-2.5 rounded-lg border-[1.5px] border-[#121821] self-start md:self-auto shrink-0">
             <span
               className="w-3 h-3 rounded-sm border border-[#121821] transition-colors duration-300"
               style={{ backgroundColor: activeWorld.accentHex }}
@@ -48,24 +56,26 @@ export const TemplateWorldsSection: React.FC<TemplateWorldsSectionProps> = ({
         </div>
 
         {/* 3 Starter World Cards */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-7">
-          {CREATIVE_WORLDS.map((world) => {
-            const isSelected = world.id === activeWorldId;
-            return (
-              <article
-                key={world.id}
-                onClick={() => onSelectWorld(world.id)}
-                className={`group cursor-pointer rounded-xl bg-white p-6 sm:p-7 transition-[transform,box-shadow,border-color] duration-300 flex flex-col justify-between ${
-                  isSelected
-                    ? '-translate-y-1 shadow-[0_14px_0_rgba(18,24,33,0.12)]'
-                    : 'shadow-[0_6px_0_rgba(18,24,33,0.06)] hover:-translate-y-0.5'
-                }`}
-                style={{
-                  border: isSelected
-                    ? `2px solid ${world.accentHex}`
-                    : '1.5px solid #121821',
-                }}
-              >
+        <div ref={parallaxRef} className="will-change-transform">
+          <div ref={gridRef} className="grid grid-cols-1 lg:grid-cols-3 gap-7">
+            {CREATIVE_WORLDS.map((world, idx) => {
+              const isSelected = world.id === activeWorldId;
+              return (
+                <article
+                  key={world.id}
+                  onClick={() => onSelectWorld(world.id)}
+                  className={`reveal-up ${gridVisible ? 'is-visible' : ''} group cursor-pointer rounded-xl bg-white p-6 sm:p-7 transition-[transform,box-shadow,border-color,opacity] duration-300 flex flex-col justify-between ${
+                    isSelected
+                      ? '-translate-y-1 shadow-[0_14px_0_rgba(18,24,33,0.12)]'
+                      : 'shadow-[0_6px_0_rgba(18,24,33,0.06)] hover:-translate-y-0.5'
+                  }`}
+                  style={{
+                    transitionDelay: `${idx * 55}ms`,
+                    border: isSelected
+                      ? `2px solid ${world.accentHex}`
+                      : '1.5px solid #121821',
+                  }}
+                >
                 <div>
                   {/* Editorial Mini Spatial Collage — Solid Luminous Surface */}
                   <div className="relative h-[210px] rounded-lg overflow-hidden mb-6 bg-[#EEF4FB] p-4 flex flex-col justify-between border-[1.5px] border-[#121821]">
@@ -171,6 +181,7 @@ export const TemplateWorldsSection: React.FC<TemplateWorldsSectionProps> = ({
               </article>
             );
           })}
+          </div>
         </div>
       </div>
     </section>

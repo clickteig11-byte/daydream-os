@@ -39,14 +39,25 @@ body {
   font-feature-settings: 'liga' 0, 'clig' 0;
 }
 
-.frosted-pill {
-  background: rgba(255, 255, 255, 0.78);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.88);
-  box-shadow:
-    0 12px 34px rgba(18, 24, 33, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+.reveal-up {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  transition:
+    opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-up.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-up {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
 
 .daydream-canvas-dots {

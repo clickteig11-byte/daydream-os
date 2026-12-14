@@ -20,6 +20,8 @@ export const HeroStage: React.FC<HeroStageProps> = ({
   const sphereRef = useRef<HTMLDivElement>(null);
   const cursorMayaRef = useRef<HTMLDivElement>(null);
   const cursorLeoRef = useRef<HTMLDivElement>(null);
+  const heroContentRef = useRef<HTMLDivElement>(null);
+  const scrollStampRef = useRef<HTMLDivElement>(null);
   const commandBoxRef = useRef<HTMLDivElement>(null);
 
   const [query, setQuery] = useState('');
@@ -76,46 +78,68 @@ export const HeroStage: React.FC<HeroStageProps> = ({
         curScroll += (raw - curScroll) * 0.14;
       }
 
-      // Plane 1 (0.2x scroll speed): Surreal Sky & Travertine Arch backdrop gently zooming 1 -> 1.08
+      // Plane 1: Surreal Sky & Travertine Archway zooming toward the arch (1 -> 1.22)
       if (bgRef.current) {
-        const bgScale = 1.0 + curScroll * 0.08;
-        const bgY = -curScroll * 18 + curMY * 4;
-        const bgX = -curMX * 6;
+        const bgScale = 1.0 + curScroll * 0.22;
+        const bgY = -curScroll * 36 + curMY * 5;
+        const bgX = -curMX * 8;
         bgRef.current.style.transform = `translate3d(${bgX.toFixed(2)}px, ${bgY.toFixed(2)}px, 0) scale(${bgScale.toFixed(4)})`;
       }
 
-      // Plane 3A (0.75x): Floating Moodboard Cluster around the archway
+      // Plane 2: Central Editorial Headline + Command Bar gently glides & fades entering the archway
+      if (heroContentRef.current) {
+        const hy = -curScroll * 58;
+        const hScale = 1 - curScroll * 0.06;
+        const hOpacity = Math.max(0, 1 - Math.max(0, curScroll - 0.22) * 1.65);
+        heroContentRef.current.style.transform = `translate3d(0, ${hy.toFixed(2)}px, 0) scale(${hScale.toFixed(4)})`;
+        heroContentRef.current.style.opacity = hOpacity.toFixed(3);
+      }
+
+      // Plane 3A: Floating Moodboard Cluster rising and subtly scaling forward
       if (clusterRef.current) {
-        const cy = -curScroll * 64 + curMY * 11;
-        const cx = curMX * 12;
-        clusterRef.current.style.transform = `translate3d(${cx.toFixed(2)}px, ${cy.toFixed(2)}px, 0)`;
+        const cy = -curScroll * 95 + curMY * 14;
+        const cx = curMX * 14;
+        const cScale = 1 + curScroll * 0.09;
+        const cRot = curScroll * 1.5;
+        clusterRef.current.style.transform = `translate3d(${cx.toFixed(2)}px, ${cy.toFixed(2)}px, 0) scale(${cScale.toFixed(4)}) rotate(${cRot.toFixed(2)}deg)`;
       }
 
-      // Plane 3B (1.3x scroll speed): Glossy Chrome Paper Airplane gliding upward & rightward
+      // Plane 3B: Glossy Chrome Paper Airplane swooping dramatically across the sky
       if (planeRef.current) {
-        const px = curScroll * 145 + curMX * 26;
-        const py = -curScroll * 138 + curMY * 18;
-        const pRot = -curScroll * 5 + curMX * 3;
-        planeRef.current.style.transform = `translate3d(${px.toFixed(2)}px, ${py.toFixed(2)}px, 0) rotate(${pRot.toFixed(2)}deg)`;
+        const px = curScroll * 340 + curMX * 30;
+        const py = -curScroll * 230 - Math.sin(curScroll * Math.PI) * 48 + curMY * 20;
+        const pRot = -curScroll * 14 + curMX * 4;
+        const pScale = 1 + curScroll * 0.14;
+        planeRef.current.style.transform = `translate3d(${px.toFixed(2)}px, ${py.toFixed(2)}px, 0) rotate(${pRot.toFixed(2)}deg) scale(${pScale.toFixed(4)})`;
       }
 
-      // Plane 3C (1.1x scroll speed): Iridescent Glass Sphere drifting upward
+      // Plane 3C: Iridescent Glass Sphere orbiting & rising with subtle rotation
       if (sphereRef.current) {
-        const sx = -curScroll * 28 - curMX * 20;
-        const sy = -curScroll * 118 + curMY * 22;
-        sphereRef.current.style.transform = `translate3d(${sx.toFixed(2)}px, ${sy.toFixed(2)}px, 0)`;
+        const sx = -curScroll * 90 + Math.sin(curScroll * Math.PI) * 36 - curMX * 24;
+        const sy = -curScroll * 195 + curMY * 24;
+        const sRot = curScroll * 28;
+        const sScale = 1 + curScroll * 0.12;
+        sphereRef.current.style.transform = `translate3d(${sx.toFixed(2)}px, ${sy.toFixed(2)}px, 0) rotate(${sRot.toFixed(2)}deg) scale(${sScale.toFixed(4)})`;
       }
 
-      // Subtle multiplayer cursor pills drifting at independent speeds
+      // Plane 3D: Multiplayer cursor pills drifting at distinct depths
       if (cursorMayaRef.current) {
-        const mx = curMX * 16 - curScroll * 24;
-        const my = -curScroll * 78 + curMY * 12;
+        const mx = -curScroll * 65 + curMX * 18;
+        const my = -curScroll * 120 + curMY * 14;
         cursorMayaRef.current.style.transform = `translate3d(${mx.toFixed(2)}px, ${my.toFixed(2)}px, 0)`;
       }
       if (cursorLeoRef.current) {
-        const lx = curMX * 20 + curScroll * 18;
-        const ly = -curScroll * 92 + curMY * 15;
+        const lx = curScroll * 55 + curMX * 22;
+        const ly = -curScroll * 145 + curMY * 16;
         cursorLeoRef.current.style.transform = `translate3d(${lx.toFixed(2)}px, ${ly.toFixed(2)}px, 0)`;
+      }
+
+      // Bottom Scroll Stamp fades out as user begins scrolling
+      if (scrollStampRef.current) {
+        const sOpacity = Math.max(0, 1 - curScroll * 4.5);
+        const sy = curScroll * 24;
+        scrollStampRef.current.style.transform = `translate3d(0, ${sy.toFixed(2)}px, 0)`;
+        scrollStampRef.current.style.opacity = sOpacity.toFixed(3);
       }
 
       rafId = requestAnimationFrame(tick);
@@ -252,9 +276,12 @@ export const HeroStage: React.FC<HeroStageProps> = ({
         </div>
 
         {/* PLANE 2 (z-20): Centered Editorial Hero Block */}
-        <div className="relative z-20 w-full max-w-[920px] mx-auto px-4 sm:px-6 pt-[72px] sm:pt-[78px] xl:pt-[92px] flex flex-col items-center text-center">
+        <div
+          ref={heroContentRef}
+          className="relative z-20 w-full max-w-[1160px] mx-auto px-4 sm:px-6 pt-[74px] sm:pt-[82px] xl:pt-[94px] flex flex-col items-center text-center will-change-transform"
+        >
           {/* Crisp Bold Editorial Tracking (no pill box) */}
-          <div className="inline-flex items-center gap-2 text-[10.5px] sm:text-[11.5px] font-extrabold tracking-[0.22em] uppercase text-[#121821] mb-2.5 sm:mb-3.5">
+          <div className="inline-flex items-center gap-2 text-[11px] sm:text-[12px] font-extrabold tracking-[0.22em] uppercase text-[#121821] mb-2.5 sm:mb-3.5">
             <span style={{ color: activeWorld.accentHex }} className="transition-colors duration-300">
               ✦
             </span>
@@ -262,13 +289,13 @@ export const HeroStage: React.FC<HeroStageProps> = ({
           </div>
 
           {/* Massive Centered Fraunces Editorial Serif Headline */}
-          <h1 className="font-fraunces font-black text-[#121821] text-[clamp(2.75rem,5.8vw,5.65rem)] leading-[0.92] tracking-[-0.035em] max-w-[840px]">
+          <h1 className="font-fraunces font-black text-[#121821] text-[clamp(3.8rem,7.6vw,7.6rem)] leading-[0.88] tracking-[-0.04em] max-w-[1120px]">
             <span className="block">THINK OUT OF</span>
             <span className="block">THIS WORLD.</span>
           </h1>
 
           {/* Concise Centered Subheadline */}
-          <p className="mt-3 sm:mt-4 text-[13.5px] sm:text-[15.5px] leading-[1.46] font-semibold text-[#121821]/85 max-w-[500px]">
+          <p className="mt-3.5 sm:mt-4.5 text-[14px] sm:text-[16.5px] leading-[1.45] font-semibold text-[#121821]/85 max-w-[540px]">
             The collaborative visual workspace where scattered inspiration becomes reality. Built for teams who think in pictures.
           </p>
 
@@ -381,7 +408,7 @@ export const HeroStage: React.FC<HeroStageProps> = ({
         </div>
 
         {/* Bottom Scroll Stamp */}
-        <div className="relative z-30 pb-5 sm:pb-7">
+        <div ref={scrollStampRef} className="relative z-30 pb-5 sm:pb-7 will-change-transform">
           <a
             href="#product"
             className="inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] font-bold tracking-[0.14em] uppercase text-[#121821] bg-white px-4 py-1.5 rounded-lg border-[1.5px] border-[#121821] shadow-[0_6px_16px_rgba(18,24,33,0.1)] hover:bg-[#EEF4FB] transition-colors"

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 
 interface NavbarProps {
   onOpenGetStarted: () => void;
@@ -27,21 +27,38 @@ export const Navbar: React.FC<NavbarProps & { accentHex: string }> = ({
   onOpenGetStarted,
   accentHex,
 }) => {
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > 36);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
   return (
-    <header className="fixed top-4 sm:top-5 inset-x-0 z-50 px-3 sm:px-6 flex justify-center pointer-events-none">
+    <header
+      className={`fixed top-0 inset-x-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-300 ${
+        scrolled
+          ? 'bg-[#DCEBFA]/75 backdrop-blur-md border-b border-[#121821]/10'
+          : 'bg-transparent border-b border-transparent'
+      }`}
+    >
       <nav
         aria-label="Primary navigation"
-        className="pointer-events-auto frosted-pill rounded-full w-full max-w-[780px] pl-3.5 pr-1.5 sm:pl-5 sm:pr-2.5 py-1.5 sm:py-2 flex items-center justify-between gap-2 sm:gap-4"
+        className="max-w-[1280px] mx-auto px-4 sm:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-3 sm:gap-6"
       >
         <a
           href="#top"
-          className="inline-flex items-center gap-1.5 sm:gap-2 text-[#121821] font-extrabold tracking-[-0.02em] text-[13px] sm:text-[15px] shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#121821] rounded-full px-1"
+          className="inline-flex items-center gap-2 text-[#121821] font-extrabold tracking-[-0.025em] text-[14px] sm:text-[16px] shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#121821] rounded-lg px-1 py-0.5"
         >
           <DaydreamLogoMark accentHex={accentHex} />
           <span>DAYDREAM</span>
         </a>
 
-        <div className="flex items-center gap-2.5 sm:gap-6 text-[11.5px] sm:text-[13px] font-medium text-[#121821]/80">
+        <div className="flex items-center gap-3.5 sm:gap-8 text-[12px] sm:text-[14px] font-semibold text-[#121821]/85">
           <a
             href="#product"
             className="hidden sm:inline-block hover:text-[#121821] transition-colors whitespace-nowrap"
@@ -71,7 +88,7 @@ export const Navbar: React.FC<NavbarProps & { accentHex: string }> = ({
         <button
           type="button"
           onClick={onOpenGetStarted}
-          className="bg-[#121821] hover:bg-[#1E293B] text-white font-semibold text-[11px] sm:text-[13px] px-3 sm:px-5 py-2 sm:py-2.5 rounded-full transition-colors duration-150 whitespace-nowrap shrink-0 shadow-sm"
+          className="bg-[#121821] hover:bg-[#1E293B] text-white font-semibold text-[11.5px] sm:text-[13.5px] px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full transition-colors duration-150 whitespace-nowrap shrink-0 shadow-[0_6px_18px_rgba(18,24,33,0.14)]"
         >
           <span className="sm:hidden">Get Started</span>
           <span className="hidden sm:inline">Get Started Free</span>

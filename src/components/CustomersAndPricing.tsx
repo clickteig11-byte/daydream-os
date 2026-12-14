@@ -50,7 +50,7 @@ export const CustomersAndPricing: React.FC<CustomersAndPricingProps> = ({
               >
                 CUSTOMER STORIES
               </p>
-              <h2 className="font-fraunces font-black text-[#121821] text-[clamp(2.4rem,4.8vw,4.1rem)] leading-[0.96] tracking-[-0.035em]">
+              <h2 className="font-fraunces font-black text-[#121821] text-[clamp(2.65rem,5.4vw,4.7rem)] leading-[0.94] tracking-[-0.035em]">
                 Where art directors &amp; product teams build worlds.
               </h2>
             </div>
@@ -121,7 +121,7 @@ export const CustomersAndPricing: React.FC<CustomersAndPricingProps> = ({
             >
               TRANSPARENT PRICING
             </p>
-            <h2 className="font-fraunces font-black text-[#121821] text-[clamp(2.65rem,5.4vw,4.6rem)] leading-[0.95] tracking-[-0.035em] mb-5">
+            <h2 className="font-fraunces font-black text-[#121821] text-[clamp(2.9rem,6vw,5.2rem)] leading-[0.93] tracking-[-0.035em] mb-5">
               Start in open sky. Scale with your studio.
             </h2>
             <p className="text-[15px] sm:text-[16px] font-medium text-[#121821]/75 mb-8 max-w-[540px] mx-auto">

@@ -20,7 +20,8 @@ export const HeroStage: React.FC<HeroStageProps> = ({
   const sphereRef = useRef<HTMLDivElement>(null);
   const cursorMayaRef = useRef<HTMLDivElement>(null);
   const cursorLeoRef = useRef<HTMLDivElement>(null);
-  const heroContentRef = useRef<HTMLDivElement>(null);
+  const heroHeadlineRef = useRef<HTMLDivElement>(null);
+  const heroControlsRef = useRef<HTMLDivElement>(null);
   const scrollStampRef = useRef<HTMLDivElement>(null);
   const commandBoxRef = useRef<HTMLDivElement>(null);
 
@@ -86,13 +87,19 @@ export const HeroStage: React.FC<HeroStageProps> = ({
         bgRef.current.style.transform = `translate3d(${bgX.toFixed(2)}px, ${bgY.toFixed(2)}px, 0) scale(${bgScale.toFixed(4)})`;
       }
 
-      // Plane 2: Central Editorial Headline + Command Bar gently glides & fades entering the archway
-      if (heroContentRef.current) {
-        const hy = -curScroll * 58;
-        const hScale = 1 - curScroll * 0.06;
-        const hOpacity = Math.max(0, 1 - Math.max(0, curScroll - 0.22) * 1.65);
-        heroContentRef.current.style.transform = `translate3d(0, ${hy.toFixed(2)}px, 0) scale(${hScale.toFixed(4)})`;
-        heroContentRef.current.style.opacity = hOpacity.toFixed(3);
+      // Plane 2: Central Editorial Headline (z-10) + Subhead/Dock (z-30) gently glide & fade entering the archway
+      const hy = -curScroll * 58;
+      const hScale = 1 - curScroll * 0.06;
+      const hOpacity = Math.max(0, 1 - Math.max(0, curScroll - 0.22) * 1.65);
+      const heroTransform = `translate3d(0, ${hy.toFixed(2)}px, 0) scale(${hScale.toFixed(4)})`;
+      const heroOpacityStr = hOpacity.toFixed(3);
+      if (heroHeadlineRef.current) {
+        heroHeadlineRef.current.style.transform = heroTransform;
+        heroHeadlineRef.current.style.opacity = heroOpacityStr;
+      }
+      if (heroControlsRef.current) {
+        heroControlsRef.current.style.transform = heroTransform;
+        heroControlsRef.current.style.opacity = heroOpacityStr;
       }
 
       // Plane 3A: Floating Moodboard Cluster rising and subtly scaling forward
@@ -199,9 +206,9 @@ export const HeroStage: React.FC<HeroStageProps> = ({
           </div>
         </div>
 
-        {/* PLANE 3 (Surreal Parallax Props in Lower Sky & Around Archway) */}
-        {/* Layer 3A: Moodboard Polaroids, Pushpins & Flowing Linen Ribbon (z-15) */}
-        <div className="pointer-events-none absolute z-[15] bottom-[4%] sm:bottom-[5%] left-1/2 -translate-x-1/2 w-[132vw] sm:w-[86vw] lg:w-[68vw] max-w-[1060px]">
+        {/* PLANE 3 (Surreal Parallax Props in Lower Sky & Around Archway — z-20 overlapping z-10 headline edges) */}
+        {/* Layer 3A: Moodboard Polaroids, Pushpins & Flowing Linen Ribbon (z-20) */}
+        <div className="pointer-events-none absolute z-20 bottom-[4%] sm:bottom-[5%] left-1/2 -translate-x-1/2 w-[132vw] sm:w-[86vw] lg:w-[68vw] max-w-[1060px]">
           <div ref={clusterRef} className="w-full will-change-transform">
             <div className="dd-prop-cluster">
               <img
@@ -216,10 +223,10 @@ export const HeroStage: React.FC<HeroStageProps> = ({
           </div>
         </div>
 
-        {/* Layer 3B: Glossy Chrome Paper Airplane (z-25, 1.3x scroll upward + rightward) */}
+        {/* Layer 3B: Glossy Chrome Paper Airplane (z-20, 1.3x scroll upward + rightward) */}
         <div
           ref={planeRef}
-          className="pointer-events-none absolute z-[25] left-[3%] sm:left-[12%] lg:left-[17%] bottom-[7%] sm:bottom-[8.5%] w-[118px] sm:w-[178px] lg:w-[220px] will-change-transform"
+          className="pointer-events-none absolute z-20 left-[3%] sm:left-[12%] lg:left-[17%] bottom-[7%] sm:bottom-[8.5%] w-[118px] sm:w-[178px] lg:w-[220px] will-change-transform"
         >
           <div className="dd-prop-plane">
             <img
@@ -233,10 +240,10 @@ export const HeroStage: React.FC<HeroStageProps> = ({
           </div>
         </div>
 
-        {/* Layer 3C: Iridescent Blue & Gold Glass Sphere (z-25, 1.1x scroll upward) */}
+        {/* Layer 3C: Iridescent Blue & Gold Glass Sphere (z-20, 1.1x scroll upward) */}
         <div
           ref={sphereRef}
-          className="pointer-events-none absolute z-[25] right-[4%] sm:right-[15%] lg:right-[22.5%] bottom-[21%] sm:bottom-[23%] w-[90px] sm:w-[132px] lg:w-[158px] will-change-transform"
+          className="pointer-events-none absolute z-20 right-[4%] sm:right-[15%] lg:right-[22.5%] bottom-[21%] sm:bottom-[23%] w-[90px] sm:w-[132px] lg:w-[158px] will-change-transform"
         >
           <div className="dd-prop-sphere">
             <img
@@ -287,36 +294,44 @@ export const HeroStage: React.FC<HeroStageProps> = ({
           </div>
         </div>
 
-        {/* PLANE 2 (z-20): Centered Editorial Hero Block */}
-        <div
-          ref={heroContentRef}
-          className="relative z-20 w-full max-w-[1160px] mx-auto px-4 sm:px-6 pt-[74px] sm:pt-[82px] xl:pt-[94px] flex flex-col items-center text-center will-change-transform"
-        >
-          {/* Crisp Bold Editorial Tracking (no pill box) */}
-          <div className="dd-enter-eyebrow inline-flex items-center gap-2 text-[11px] sm:text-[12px] font-extrabold tracking-[0.22em] uppercase text-[#121821] mb-2.5 sm:mb-3.5">
-            <span style={{ color: activeWorld.accentHex }} className="transition-colors duration-300">
-              ✦
-            </span>
-            <span>THE VISUAL OS FOR CREATIVE MINDS</span>
+        {/* PLANE 2: Centered Editorial Hero Block (no stacking context on outer wrapper so z-10 headline sits behind z-20 props and z-30 subhead/dock sits in front) */}
+        <div className="w-full max-w-[1260px] mx-auto px-4 sm:px-6 pt-[74px] sm:pt-[82px] xl:pt-[94px] flex flex-col items-center text-center">
+          {/* z-10 Headline Layer (overlapped at edges by z-20 floating 2.5D props) */}
+          <div
+            ref={heroHeadlineRef}
+            className="relative z-10 w-full flex flex-col items-center will-change-transform origin-bottom"
+          >
+            {/* Crisp Bold Editorial Tracking (no pill box) */}
+            <div className="dd-enter-eyebrow inline-flex items-center gap-2 text-[11px] sm:text-[12px] font-extrabold tracking-[0.22em] uppercase text-[#121821] mb-2.5 sm:mb-3.5">
+              <span style={{ color: activeWorld.accentHex }} className="transition-colors duration-300">
+                ✦
+              </span>
+              <span>THE VISUAL OS FOR CREATIVE MINDS</span>
+            </div>
+
+            {/* Massive Centered Fraunces Editorial Serif Headline — Masked Per-Line Reveal */}
+            <h1 className="font-fraunces font-black text-[#121821] text-[clamp(4.4rem,9.5vw,9.6rem)] leading-[0.86] tracking-[-0.04em] max-w-[1220px]">
+              <span className="block overflow-hidden py-[0.04em] -my-[0.04em]">
+                <span className="block dd-reveal-line dd-line-1">THINK OUT OF</span>
+              </span>
+              <span className="block overflow-hidden py-[0.04em] -my-[0.04em]">
+                <span className="block dd-reveal-line dd-line-2">THIS WORLD.</span>
+              </span>
+            </h1>
           </div>
 
-          {/* Massive Centered Fraunces Editorial Serif Headline — Masked Per-Line Reveal */}
-          <h1 className="font-fraunces font-black text-[#121821] text-[clamp(3.8rem,7.6vw,7.6rem)] leading-[0.88] tracking-[-0.04em] max-w-[1120px]">
-            <span className="block overflow-hidden py-[0.04em] -my-[0.04em]">
-              <span className="block dd-reveal-line dd-line-1">THINK OUT OF</span>
-            </span>
-            <span className="block overflow-hidden py-[0.04em] -my-[0.04em]">
-              <span className="block dd-reveal-line dd-line-2">THIS WORLD.</span>
-            </span>
-          </h1>
+          {/* z-30 Subhead & Interactive Workspace Dock (always clear above z-20 props) */}
+          <div
+            ref={heroControlsRef}
+            className="relative z-30 w-full flex flex-col items-center will-change-transform origin-top"
+          >
+            {/* Concise Centered Subheadline */}
+            <p className="dd-enter-sub mt-3.5 sm:mt-4.5 text-[14px] sm:text-[16.5px] leading-[1.45] font-semibold text-[#121821]/85 max-w-[540px]">
+              The collaborative visual workspace where scattered inspiration becomes reality. Built for teams who think in pictures.
+            </p>
 
-          {/* Concise Centered Subheadline */}
-          <p className="dd-enter-sub mt-3.5 sm:mt-4.5 text-[14px] sm:text-[16.5px] leading-[1.45] font-semibold text-[#121821]/85 max-w-[540px]">
-            The collaborative visual workspace where scattered inspiration becomes reality. Built for teams who think in pictures.
-          </p>
-
-          {/* Interactive Floating Command Pill + Live Template Dropdown */}
-          <div ref={commandBoxRef} className="dd-enter-dock relative z-40 mt-4 sm:mt-5 w-full max-w-[560px]">
+            {/* Interactive Floating Command Pill + Live Template Dropdown */}
+            <div ref={commandBoxRef} className="dd-enter-dock relative z-40 mt-4 sm:mt-5 w-full max-w-[560px]">
             <form
               onSubmit={handleSubmit}
               className="bg-white rounded-full p-1.5 sm:p-2 pl-4 sm:pl-5 flex items-center gap-2 shadow-[0_18px_45px_rgba(18,24,33,0.16)] border-[1.5px] border-[#121821] transition-[transform,box-shadow] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:shadow-[0_24px_54px_rgba(18,24,33,0.20)] focus-within:-translate-y-0.5 focus-within:shadow-[0_24px_54px_rgba(18,24,33,0.22)]"
@@ -420,6 +435,7 @@ export const HeroStage: React.FC<HeroStageProps> = ({
                 </div>
               </div>
             )}
+            </div>
           </div>
         </div>
 

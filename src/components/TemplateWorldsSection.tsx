@@ -39,7 +39,7 @@ export const TemplateWorldsSection: React.FC<TemplateWorldsSectionProps> = ({
             >
               STARTER CANVAS WORLDS
             </p>
-            <h2 className="font-fraunces font-black text-[#121821] text-[clamp(2.65rem,5.4vw,4.6rem)] leading-[0.95] tracking-[-0.035em]">
+            <h2 className="font-fraunces font-black text-[#121821] text-[clamp(2.9rem,6vw,5.2rem)] leading-[0.93] tracking-[-0.035em]">
               Pick a world. Watch the entire workspace shift to match.
             </h2>
           </div>

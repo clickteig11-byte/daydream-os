@@ -206,27 +206,11 @@ export const HeroStage: React.FC<HeroStageProps> = ({
           </div>
         </div>
 
-        {/* PLANE 3 (Surreal Parallax Props in Lower Sky & Around Archway — z-20 overlapping z-10 headline edges) */}
-        {/* Layer 3A: Moodboard Polaroids, Pushpins & Flowing Linen Ribbon (z-20) */}
-        <div className="pointer-events-none absolute z-20 bottom-[4%] sm:bottom-[5%] left-1/2 -translate-x-1/2 w-[132vw] sm:w-[86vw] lg:w-[68vw] max-w-[1060px]">
-          <div ref={clusterRef} className="w-full will-change-transform">
-            <div className="dd-prop-cluster">
-              <img
-                src="/assets/prop-moodboard-cluster.png"
-                alt="Floating sunlit architectural polaroid cards, glossy pushpins, woven linen swatches, and flowing cream ribbon"
-                className="w-full max-h-[41vh] h-auto object-contain select-none float-gentle-a"
-                style={{
-                  filter: 'drop-shadow(0 18px 28px rgba(18, 24, 33, 0.14))',
-                }}
-              />
-            </div>
-          </div>
-        </div>
-
-        {/* Layer 3B: Glossy Chrome Paper Airplane (z-20, 1.3x scroll upward + rightward) */}
+        {/* PLANE 3 (Clean 2.5D Floating Props — z-20 overlapping z-10 headline edges) */}
+        {/* Layer 3A: Glossy Chrome Paper Airplane (z-20, 1.3x scroll upward + rightward) */}
         <div
           ref={planeRef}
-          className="pointer-events-none absolute z-20 left-[3%] sm:left-[12%] lg:left-[17%] bottom-[7%] sm:bottom-[8.5%] w-[118px] sm:w-[178px] lg:w-[220px] will-change-transform"
+          className="pointer-events-none absolute z-20 left-[2%] sm:left-[8%] lg:left-[12%] bottom-[10%] sm:bottom-[14%] w-[112px] sm:w-[168px] lg:w-[210px] will-change-transform"
         >
           <div className="dd-prop-plane">
             <img
@@ -234,16 +218,16 @@ export const HeroStage: React.FC<HeroStageProps> = ({
               alt="Glossy polished chrome folded paper airplane gliding through sunlit clouds"
               className="w-full h-auto object-contain select-none float-gentle-b"
               style={{
-                filter: 'drop-shadow(0 20px 26px rgba(18, 24, 33, 0.18))',
+                filter: 'drop-shadow(0 20px 26px rgba(18, 24, 33, 0.16))',
               }}
             />
           </div>
         </div>
 
-        {/* Layer 3C: Iridescent Blue & Gold Glass Sphere (z-20, 1.1x scroll upward) */}
+        {/* Layer 3B: Iridescent Blue & Gold Glass Sphere (z-20, 1.1x scroll upward) */}
         <div
           ref={sphereRef}
-          className="pointer-events-none absolute z-20 right-[4%] sm:right-[15%] lg:right-[22.5%] bottom-[21%] sm:bottom-[23%] w-[90px] sm:w-[132px] lg:w-[158px] will-change-transform"
+          className="pointer-events-none absolute z-20 right-[4%] sm:right-[10%] lg:right-[15%] bottom-[16%] sm:bottom-[20%] w-[86px] sm:w-[126px] lg:w-[152px] will-change-transform"
         >
           <div className="dd-prop-sphere">
             <img
@@ -251,66 +235,28 @@ export const HeroStage: React.FC<HeroStageProps> = ({
               alt="Iridescent blue and warm gold crystal glass sphere floating weightlessly"
               className="w-full h-auto object-contain select-none float-gentle-a"
               style={{
-                filter: 'drop-shadow(0 22px 28px rgba(18, 24, 33, 0.16))',
+                filter: 'drop-shadow(0 22px 28px rgba(18, 24, 33, 0.14))',
               }}
             />
           </div>
         </div>
 
-        {/* Layer 3D: Subtle Multiplayer Cursor Stamps (z-25) */}
-        <div
-          ref={cursorMayaRef}
-          aria-hidden="true"
-          className="hidden sm:flex pointer-events-none absolute z-[25] right-[24%] lg:right-[27%] bottom-[13%] items-center"
-        >
-          <div className="dd-prop-cursor-a flex items-center gap-1.5">
-            <span className="bg-white text-[#121821] text-[11px] font-bold px-3 py-1 rounded-lg border-[1.5px] border-[#121821] shadow-[0_8px_20px_rgba(18,24,33,0.12)]">
-              {activeWorld.cursors.primary}
-            </span>
-            <svg viewBox="0 0 16 16" className="w-3.5 h-3.5 -mt-4 -ml-0.5 drop-shadow">
-              <path d="M2 2 L14 7 L8.5 9 L6.5 14.5 Z" fill="#121821" stroke="#FFFFFF" strokeWidth="1.5" />
-            </svg>
-          </div>
-        </div>
-
-        <div
-          ref={cursorLeoRef}
-          aria-hidden="true"
-          className="hidden md:flex pointer-events-none absolute z-[25] right-[13%] lg:right-[16%] bottom-[7.5%] items-center"
-        >
-          <div className="dd-prop-cursor-b flex items-center gap-1.5">
-            <svg viewBox="0 0 16 16" className="w-3.5 h-3.5 -mt-4 -mr-0.5 drop-shadow">
-              <path
-                d="M14 2 L2 7 L7.5 9 L9.5 14.5 Z"
-                fill={activeWorld.accentHex}
-                stroke="#FFFFFF"
-                strokeWidth="1.5"
-                className="transition-colors duration-300"
-              />
-            </svg>
-            <span className="bg-white text-[#121821] text-[11px] font-bold px-3 py-1 rounded-lg border-[1.5px] border-[#121821] shadow-[0_8px_20px_rgba(18,24,33,0.12)]">
-              {activeWorld.cursors.secondary}
-            </span>
-          </div>
-        </div>
-
-        {/* PLANE 2: Centered Editorial Hero Block (no stacking context on outer wrapper so z-10 headline sits behind z-20 props and z-30 subhead/dock sits in front) */}
-        <div className="w-full max-w-[1260px] mx-auto px-4 sm:px-6 pt-[74px] sm:pt-[82px] xl:pt-[94px] flex flex-col items-center text-center">
+        {/* PLANE 2: Spacious Centered Editorial Hero Block */}
+        <div className="w-full max-w-[1280px] mx-auto px-5 sm:px-8 pt-[88px] sm:pt-[104px] xl:pt-[118px] flex flex-col items-center text-center">
           {/* z-10 Headline Layer (overlapped at edges by z-20 floating 2.5D props) */}
           <div
             ref={heroHeadlineRef}
             className="relative z-10 w-full flex flex-col items-center will-change-transform origin-bottom"
           >
-            {/* Crisp Bold Editorial Tracking (no pill box) */}
-            <div className="dd-enter-eyebrow inline-flex items-center gap-2 text-[11px] sm:text-[12px] font-extrabold tracking-[0.22em] uppercase text-[#121821] mb-2.5 sm:mb-3.5">
+            <div className="dd-enter-eyebrow inline-flex items-center gap-2 text-[11px] sm:text-[12px] font-extrabold tracking-[0.24em] uppercase text-[#121821]/80 mb-5 sm:mb-6">
               <span style={{ color: activeWorld.accentHex }} className="transition-colors duration-300">
                 ✦
               </span>
-              <span>THE VISUAL OS FOR CREATIVE MINDS</span>
+              <span>VISUAL OS</span>
             </div>
 
-            {/* Massive Centered Fraunces Editorial Serif Headline — Masked Per-Line Reveal */}
-            <h1 className="font-fraunces font-black text-[#121821] text-[clamp(4.4rem,9.5vw,9.6rem)] leading-[0.86] tracking-[-0.04em] max-w-[1220px]">
+            {/* Massive Spacious Fraunces Editorial Serif Headline */}
+            <h1 className="font-fraunces font-black text-[#121821] text-[clamp(4.8rem,11vw,11rem)] leading-[0.88] tracking-[-0.04em] max-w-[1260px]">
               <span className="block overflow-hidden py-[0.04em] -my-[0.04em]">
                 <span className="block dd-reveal-line dd-line-1">THINK OUT OF</span>
               </span>
@@ -320,18 +266,17 @@ export const HeroStage: React.FC<HeroStageProps> = ({
             </h1>
           </div>
 
-          {/* z-30 Subhead & Interactive Workspace Dock (always clear above z-20 props) */}
+          {/* z-30 Subhead & Interactive Workspace Dock */}
           <div
             ref={heroControlsRef}
             className="relative z-30 w-full flex flex-col items-center will-change-transform origin-top"
           >
-            {/* Concise Centered Subheadline */}
-            <p className="dd-enter-sub mt-3.5 sm:mt-4.5 text-[14px] sm:text-[16.5px] leading-[1.45] font-semibold text-[#121821]/85 max-w-[540px]">
-              The collaborative visual workspace where scattered inspiration becomes reality. Built for teams who think in pictures.
+            <p className="dd-enter-sub mt-6 sm:mt-8 text-[16px] sm:text-[20px] leading-[1.45] font-semibold text-[#121821]/85 max-w-[440px]">
+              Think in pictures. Ship together.
             </p>
 
             {/* Interactive Floating Command Pill + Live Template Dropdown */}
-            <div ref={commandBoxRef} className="dd-enter-dock relative z-40 mt-4 sm:mt-5 w-full max-w-[560px]">
+            <div ref={commandBoxRef} className="dd-enter-dock relative z-40 mt-6 sm:mt-8 w-full max-w-[520px]">
             <form
               onSubmit={handleSubmit}
               className="bg-white rounded-full p-1.5 sm:p-2 pl-4 sm:pl-5 flex items-center gap-2 shadow-[0_18px_45px_rgba(18,24,33,0.16)] border-[1.5px] border-[#121821] transition-[transform,box-shadow] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:shadow-[0_24px_54px_rgba(18,24,33,0.20)] focus-within:-translate-y-0.5 focus-within:shadow-[0_24px_54px_rgba(18,24,33,0.22)]"

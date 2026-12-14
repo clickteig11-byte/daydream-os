@@ -24,23 +24,23 @@ export const TemplateWorldsSection: React.FC<TemplateWorldsSectionProps> = ({
   return (
     <section
       id="templates"
-      className="relative bg-[#EEF4FB] py-20 sm:py-28 px-5 sm:px-8 border-t-[1.5px] border-[#121821]"
+      className="relative bg-[#EEF4FB] py-28 sm:py-36 px-5 sm:px-8 border-t-[1.5px] border-[#121821]"
     >
-      <div className="max-w-[1160px] mx-auto">
+      <div className="max-w-[1180px] mx-auto">
         {/* Section Heading + Live Theme Indicator */}
         <div
           ref={headerRef}
-          className={`reveal-up ${headerVisible ? 'is-visible' : ''} flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 pb-10 border-b-[1.5px] border-[#121821]`}
+          className={`reveal-up ${headerVisible ? 'is-visible' : ''} flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16 pb-12 border-b-[1.5px] border-[#121821]`}
         >
-          <div className="max-w-[740px]">
+          <div className="max-w-[780px]">
             <p
-              className="text-[11.5px] font-extrabold tracking-[0.2em] uppercase mb-3.5 transition-colors duration-300"
+              className="text-[11.5px] font-extrabold tracking-[0.22em] uppercase mb-4 transition-colors duration-300"
               style={{ color: activeWorld.accentHex }}
             >
-              STARTER CANVAS WORLDS
+              CREATIVE WORLDS
             </p>
-            <h2 className="font-fraunces font-black text-[#121821] text-[clamp(2.9rem,6vw,5.2rem)] leading-[0.93] tracking-[-0.035em]">
-              Pick a world. Watch the entire workspace shift to match.
+            <h2 className="font-fraunces font-black text-[#121821] text-[clamp(3.2rem,6.8vw,6rem)] leading-[0.92] tracking-[-0.035em]">
+              Pick a world. Shift the studio.
             </h2>
           </div>
 

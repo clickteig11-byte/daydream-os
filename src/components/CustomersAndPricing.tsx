@@ -36,27 +36,23 @@ export const CustomersAndPricing: React.FC<CustomersAndPricingProps> = ({
       {/* Customer Editorial Strip */}
       <section
         id="customers"
-        className="relative bg-white py-20 sm:py-28 px-5 sm:px-8 border-y-[1.5px] border-[#121821]"
+        className="relative bg-white py-28 sm:py-36 px-5 sm:px-8 border-y-[1.5px] border-[#121821]"
       >
-        <div className="max-w-[1160px] mx-auto">
+        <div className="max-w-[1180px] mx-auto">
           <div
             ref={custHeaderRef}
-            className={`reveal-up ${custHeaderVisible ? 'is-visible' : ''} flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 sm:mb-14 pb-10 border-b-[1.5px] border-[#121821]`}
+            className={`reveal-up ${custHeaderVisible ? 'is-visible' : ''} flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-14 sm:mb-16 pb-12 border-b-[1.5px] border-[#121821]`}
           >
-            <div className="max-w-[740px]">
+            <div className="max-w-[760px]">
               <p
-                className="text-[11.5px] font-extrabold tracking-[0.2em] uppercase mb-3 transition-colors duration-300"
+                className="text-[11.5px] font-extrabold tracking-[0.22em] uppercase mb-4 transition-colors duration-300"
                 style={{ color: activeWorld.accentHex }}
               >
-                CUSTOMER STORIES
+                CUSTOMERS
               </p>
-              <h2 className="font-fraunces font-black text-[#121821] text-[clamp(2.65rem,5.4vw,4.7rem)] leading-[0.94] tracking-[-0.035em]">
-                Where art directors &amp; product teams build worlds.
+              <h2 className="font-fraunces font-black text-[#121821] text-[clamp(3rem,6.2vw,5.4rem)] leading-[0.92] tracking-[-0.035em]">
+                Trusted by 12,400+ studios.
               </h2>
-            </div>
-
-            <div className="inline-flex items-center gap-2 text-[12px] font-extrabold uppercase tracking-wider text-[#121821] bg-[#EEF4FB] px-3.5 py-2 rounded-lg border-[1.5px] border-[#121821] whitespace-nowrap shrink-0 tabular-nums self-start sm:self-auto">
-              <span>12,400+ creative studios</span>
             </div>
           </div>
 

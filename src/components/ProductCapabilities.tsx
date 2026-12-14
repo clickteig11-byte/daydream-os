@@ -10,21 +10,21 @@ interface ProductCapabilitiesProps {
 const CAPABILITIES = [
   {
     icon: Layers,
-    eyebrow: '01 / SPATIAL FREEDOM',
-    title: 'An infinite horizon, zero nested folders.',
-    copy: 'Arrange architectural stills, linen swatches, type specimens, and 3D prototypes on one sunlit canvas with smooth optical zoom.',
+    eyebrow: '01 / CANVAS',
+    title: 'Infinite spatial horizon.',
+    copy: 'Arrange photos, type, and prototypes on one sunlit canvas.',
   },
   {
     icon: MousePointer2,
-    eyebrow: '02 / MULTIPLAYER PRESENCE',
-    title: 'Pin notes & critique in real time.',
-    copy: 'Every pushpin holds context, dimensions, and team comments—so creative direction stays anchored right beside the work.',
+    eyebrow: '02 / PRESENCE',
+    title: 'Critique right on the work.',
+    copy: 'Pin live notes and feedback beside every frame.',
   },
   {
     icon: Palette,
-    eyebrow: '03 / LIVING ATMOSPHERE',
-    title: 'One click shifts the entire world.',
-    copy: 'Extract color tokens straight from any moodboard photo and preview how palettes transform your brand system instantaneously.',
+    eyebrow: '03 / ATMOSPHERE',
+    title: 'Living color worlds.',
+    copy: 'Shift your entire workspace palette in one click.',
   },
 ];
 
@@ -36,55 +36,55 @@ export const ProductCapabilities: React.FC<ProductCapabilitiesProps> = ({ active
   return (
     <section
       id="product"
-      className="relative bg-[#F7FAFC] pt-24 pb-20 sm:pt-28 sm:pb-24 px-5 sm:px-8 border-t-[1.5px] border-[#121821]"
+      className="relative bg-[#F7FAFC] py-28 sm:py-36 px-5 sm:px-8 border-t-[1.5px] border-[#121821]"
     >
-      <div className="max-w-[1160px] mx-auto">
+      <div className="max-w-[1180px] mx-auto">
         <div
           ref={headerRef}
-          className={`reveal-up ${headerVisible ? 'is-visible' : ''} flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 sm:mb-16 pb-10 border-b-[1.5px] border-[#121821]`}
+          className={`reveal-up ${headerVisible ? 'is-visible' : ''} flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16 sm:mb-20 pb-12 border-b-[1.5px] border-[#121821]`}
         >
-          <div className="max-w-[740px]">
+          <div className="max-w-[780px]">
             <p
-              className="text-[11.5px] font-extrabold tracking-[0.2em] uppercase mb-3.5 transition-colors duration-300"
+              className="text-[11.5px] font-extrabold tracking-[0.22em] uppercase mb-4 transition-colors duration-300"
               style={{ color: activeWorld.accentHex }}
             >
-              VISUAL OS ARCHITECTURE
+              VISUAL OS
             </p>
-            <h2 className="font-fraunces font-black text-[#121821] text-[clamp(2.9rem,6vw,5.2rem)] leading-[0.93] tracking-[-0.035em]">
-              Built for teams who compose with space, light, and rhythm.
+            <h2 className="font-fraunces font-black text-[#121821] text-[clamp(3.2rem,6.8vw,6rem)] leading-[0.92] tracking-[-0.035em]">
+              Space, light, and rhythm.
             </h2>
           </div>
-          <p className="text-[15px] sm:text-[16px] leading-relaxed font-medium text-[#121821]/80 max-w-[360px]">
-            Trade rigid slide decks for a tactile daylight studio where photography, type, and living palettes breathe together.
+          <p className="text-[16px] sm:text-[17px] leading-relaxed font-medium text-[#121821]/75 max-w-[300px]">
+            A calm daylight studio built for visual direction.
           </p>
         </div>
 
         <div ref={parallaxRef} className="will-change-transform">
-          <div ref={gridRef} className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-7">
+          <div ref={gridRef} className="grid grid-cols-1 md:grid-cols-3 gap-8 sm:gap-9">
             {CAPABILITIES.map((cap, idx) => {
               const Icon = cap.icon;
               return (
                 <article
                   key={cap.eyebrow}
                   style={{ transitionDelay: `${idx * 55}ms` }}
-                  className={`reveal-up ${gridVisible ? 'is-visible' : ''} group bg-white rounded-xl p-7 sm:p-8 border-[1.5px] border-[#121821] shadow-[0_8px_0_rgba(18,24,33,0.06)] hover:-translate-y-1.5 hover:shadow-[0_14px_0_rgba(18,24,33,0.09)] transition-[transform,box-shadow,opacity] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] flex flex-col justify-between gap-5`}
+                  className={`reveal-up ${gridVisible ? 'is-visible' : ''} group bg-white rounded-xl p-8 sm:p-10 border-[1.5px] border-[#121821] shadow-[0_8px_0_rgba(18,24,33,0.06)] hover:-translate-y-1.5 hover:shadow-[0_14px_0_rgba(18,24,33,0.09)] transition-[transform,box-shadow,opacity] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] flex flex-col justify-between gap-6`}
                 >
                   <div>
                     <div
-                      className="w-11 h-11 rounded-lg flex items-center justify-center mb-6 border-[1.5px] border-[#121821] text-white transition-[transform,background-color] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105 group-hover:-rotate-3"
+                      className="w-12 h-12 rounded-lg flex items-center justify-center mb-7 border-[1.5px] border-[#121821] text-white transition-[transform,background-color] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105 group-hover:-rotate-3"
                       style={{
                         backgroundColor: activeWorld.accentHex,
                       }}
                     >
                       <Icon className="w-5 h-5" aria-hidden="true" />
                     </div>
-                    <p className="text-[11px] font-extrabold tracking-[0.14em] uppercase text-[#121821]/60 mb-2 tabular-nums">
+                    <p className="text-[11px] font-extrabold tracking-[0.16em] uppercase text-[#121821]/55 mb-2.5 tabular-nums">
                       {cap.eyebrow}
                     </p>
-                    <h3 className="font-fraunces font-extrabold text-[#121821] text-[23px] leading-[1.12] tracking-[-0.02em] mb-3">
+                    <h3 className="font-fraunces font-extrabold text-[#121821] text-[25px] leading-[1.12] tracking-[-0.02em] mb-3">
                       {cap.title}
                     </h3>
-                    <p className="text-[14.5px] leading-[1.6] text-[#121821]/75">
+                    <p className="text-[15px] leading-[1.6] text-[#121821]/75">
                       {cap.copy}
                     </p>
                   </div>
